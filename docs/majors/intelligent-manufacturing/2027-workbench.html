@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能制造工程 (080213T) · 2027模拟版 (系统价值闭环重构) DAG 工作台</title>
+  <style>
+:root {
+  --background: #f8fafc;
+  --card: #ffffff;
+  --card-border: #e2e8f0;
+  --border: #cbd5e1;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --placeholder: #94a3b8;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --accent: #f1f5f9;
+  --link: #1d4ed8;
+  --success: #15803d;
+  --warning: #b45309;
+  --error: #dc2626;
+  --chart-1: #2563eb;
+  --chart-2: #0d9488;
+  --chart-3: #7c3aed;
+  --chart-4: #d97706;
+  --chart-5: #e11d48;
+  --chart-6: #0284c7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #0b1120;
+    --card: #111827;
+    --card-border: #1f2937;
+    --border: #334155;
+    --foreground: #f1f5f9;
+    --muted-foreground: #94a3b8;
+    --placeholder: #64748b;
+    --primary: #60a5fa;
+    --primary-foreground: #0b1120;
+    --accent: #1e293b;
+    --link: #93c5fd;
+    --success: #4ade80;
+    --warning: #fbbf24;
+    --error: #f87171;
+    --chart-1: #60a5fa;
+    --chart-2: #2dd4bf;
+    --chart-3: #a78bfa;
+    --chart-4: #fbbf24;
+    --chart-5: #fb7185;
+    --chart-6: #38bdf8;
+  }
+}
+
+[data-theme="dark"] {
+  --background: #0b1120;
+  --card: #111827;
+  --card-border: #1f2937;
+  --border: #334155;
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --placeholder: #64748b;
+  --primary: #60a5fa;
+  --primary-foreground: #0b1120;
+  --accent: #1e293b;
+  --link: #93c5fd;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #f87171;
+  --chart-1: #60a5fa;
+  --chart-2: #2dd4bf;
+  --chart-3: #a78bfa;
+  --chart-4: #fbbf24;
+  --chart-5: #fb7185;
+  --chart-6: #38bdf8;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+}
+  </style>
+  <style>
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-2{bottom:.5rem}.left-0{left:0}.left-2\.5{left:.625rem}.right-0{right:0}.top-full{top:100%}.z-10{z-index:10}.z-20{z-index:20}.z-40{z-index:40}.z-50{z-index:50}.col-span-2{grid-column:span 2/span 2}.m-0{margin:0}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.ml-1{margin-left:.25rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-2\.5{height:.625rem}.h-\[560px\]{height:560px}.h-auto{height:auto}.h-full{height:100%}.max-h-24{max-height:6rem}.max-h-60{max-height:15rem}.max-h-72{max-height:18rem}.max-h-\[88vh\]{max-height:88vh}.min-h-\[76px\]{min-height:76px}.min-h-screen{min-height:100vh}.w-2\.5{width:.625rem}.w-56{width:14rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[1080px\]{min-width:1080px}.min-w-\[420px\]{min-width:420px}.min-w-\[540px\]{min-width:540px}.min-w-\[780px\]{min-width:780px}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-\[1640px\]{max-width:1640px}.max-w-\[1680px\]{max-width:1680px}.max-w-\[200px\]{max-width:200px}.max-w-\[240px\]{max-width:240px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.gap-y-1\.5{row-gap:.375rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-\[var\(--border\)\]>:not([hidden])~:not([hidden]){border-color:var(--border)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-none{border-radius:0}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[var\(--border\)\]{border-color:var(--border)}.border-\[var\(--card-border\)\]{border-color:var(--card-border)}.border-\[var\(--error\)\]{border-color:var(--error)}.border-\[var\(--primary\)\]{border-color:var(--primary)}.bg-\[var\(--accent\)\]{background-color:var(--accent)}.bg-\[var\(--background\)\]{background-color:var(--background)}.bg-\[var\(--card\)\]{background-color:var(--card)}.bg-\[var\(--primary\)\]{background-color:var(--primary)}.p-0{padding:0}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-1\.5{padding-bottom:.375rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-4{padding-bottom:1rem}.pl-2{padding-left:.5rem}.pl-4{padding-left:1rem}.pr-2{padding-right:.5rem}.pt-0{padding-top:0}.pt-1{padding-top:.25rem}.pt-1\.5{padding-top:.375rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.text-\[var\(--chart-2\)\]{color:var(--chart-2)}.text-\[var\(--chart-3\)\]{color:var(--chart-3)}.text-\[var\(--chart-4\)\]{color:var(--chart-4)}.text-\[var\(--error\)\]{color:var(--error)}.text-\[var\(--foreground\)\]{color:var(--foreground)}.text-\[var\(--link\)\]{color:var(--link)}.text-\[var\(--muted-foreground\)\]{color:var(--muted-foreground)}.text-\[var\(--placeholder\)\]{color:var(--placeholder)}.text-\[var\(--primary\)\]{color:var(--primary)}.text-\[var\(--primary-foreground\)\]{color:var(--primary-foreground)}.text-\[var\(--warning\)\]{color:var(--warning)}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-\[var\(--primary\)\]{accent-color:var(--primary)}.opacity-40{opacity:.4}.opacity-45{opacity:.45}.opacity-50{opacity:.5}.opacity-55{opacity:.55}.opacity-65{opacity:.65}.opacity-75{opacity:.75}.opacity-95{opacity:.95}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-\[var\(--primary\)\]{--tw-ring-color:var(--primary)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.placeholder\:text-\[var\(--placeholder\)\]::-moz-placeholder{color:var(--placeholder)}.placeholder\:text-\[var\(--placeholder\)\]::placeholder{color:var(--placeholder)}.hover\:border-\[var\(--error\)\]:hover{border-color:var(--error)}.hover\:border-\[var\(--primary\)\]:hover{border-color:var(--primary)}.hover\:bg-\[var\(--accent\)\]:hover{background-color:var(--accent)}.hover\:bg-\[var\(--background\)\]:hover{background-color:var(--background)}.hover\:bg-\[var\(--primary\)\]:hover{background-color:var(--primary)}.hover\:text-\[var\(--foreground\)\]:hover{color:var(--foreground)}.hover\:text-\[var\(--primary\)\]:hover{color:var(--primary)}.hover\:text-\[var\(--primary-foreground\)\]:hover{color:var(--primary-foreground)}.hover\:underline:hover{text-decoration-line:underline}.hover\:opacity-100:hover{opacity:1}.hover\:opacity-90:hover{opacity:.9}.hover\:opacity-95:hover{opacity:.95}.focus\:border-\[var\(--primary\)\]:focus{border-color:var(--primary)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:cursor-grabbing:active{cursor:grabbing}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:grid{display:grid}.sm\:hidden{display:none}.sm\:w-72{width:18rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:p-3{padding:.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:sticky{position:sticky}.md\:top-3{top:.75rem}.md\:col-span-4{grid-column:span 4/span 4}.md\:col-span-8{grid-column:span 8/span 8}.md\:block{display:block}.md\:hidden{display:none}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  </style>
+  <style>
+    .dag-card {
+      transition: transform 0.14s ease, opacity 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .dag-card:hover {
+      transform: translateY(-1px);
+    }
+    .dag-card.dragging {
+      opacity: 0.45;
+      transform: scale(0.97);
+    }
+    .drop-active {
+      outline: 2px dashed var(--primary);
+      outline-offset: -2px;
+      background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+    }
+    .node-dim {
+      opacity: 0.18;
+    }
+    .node-focus {
+      box-shadow: 0 0 0 2px var(--primary), 0 4px 12px color-mix(in srgb, var(--primary) 24%, transparent);
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 13%, var(--card)) !important;
+    }
+    .node-up {
+      box-shadow: 0 0 0 2px var(--chart-1);
+      border-color: var(--chart-1) !important;
+      background-color: color-mix(in srgb, var(--chart-1) 12%, var(--card)) !important;
+    }
+    .node-down {
+      box-shadow: 0 0 0 2px var(--chart-2);
+      border-color: var(--chart-2) !important;
+      background-color: color-mix(in srgb, var(--chart-2) 12%, var(--card)) !important;
+    }
+    .node-err {
+      box-shadow: 0 0 0 2px var(--error);
+      border-color: var(--error) !important;
+      background-color: color-mix(in srgb, var(--error) 12%, var(--card)) !important;
+    }
+    .node-warn {
+      box-shadow: 0 0 0 2px var(--warning);
+      border-color: var(--warning) !important;
+      background-color: color-mix(in srgb, var(--warning) 12%, var(--card)) !important;
+    }
+    .pool-picked {
+      border-color: var(--primary) !important;
+      background-color: color-mix(in srgb, var(--primary) 15%, var(--card)) !important;
+      color: var(--foreground) !important;
+    }
+    .pool-unpicked {
+      border-style: dashed !important;
+      opacity: 0.56;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-[1680px] mx-auto px-3 sm:px-5 py-3 space-y-3 min-w-0">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 id="hdr-title" class="text-base sm:text-lg font-bold tracking-tight truncate">培养方案版本重构与多维 DAG 沙盒</h1>
+            <span id="hdr-badge" class="text-xs px-2 py-0.5 rounded border border-[var(--primary)] font-medium" style="background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)">能力模块 × 拓扑零冲突校验</span>
+          </div>
+          <p id="hdr-sub" class="text-xs text-[var(--muted-foreground)] mt-0.5">支持按能力模块/内容域双泳道切换、跨学期拖拽排课、选修池单选推演与新旧版本对照审计</p>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <a id="portal-back-link" href="#" class="hidden text-xs px-2.5 py-1.5 rounded border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] shrink-0">← 返回门户</a>
+          <button id="theme-toggle" type="button" class="text-xs px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] shrink-0" title="切换浅色/深色主题">浅色/深色</button>
+          <div class="relative flex-1 sm:w-72">
+            <input id="global-search" type="search" placeholder="搜索新旧版本课程名、编号或核心关键词..." class="w-full text-xs px-2.5 py-1.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <div id="search-dropdown" class="hidden absolute left-0 right-0 top-full mt-1 z-50 bg-[var(--card)] border border-[var(--card-border)] rounded-lg shadow-lg max-h-72 overflow-y-auto divide-y divide-[var(--border)]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Health KPI & Action Strip -->
+      <div id="health-bar" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
+        <div id="health-pills" class="flex flex-wrap items-center gap-1.5"></div>
+        <div class="flex items-center gap-2">
+          <button id="btn-reset-sim" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] font-medium">一键复位新版方案</button>
+          <button id="btn-export-json" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">导出排课 JSON</button>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--border)] text-xs">
+        <button data-tab="dag" class="nav-tab px-3 py-1.5 rounded font-medium">1. 整体 2D 泳道 DAG（可拖拽沙盒）</button>
+        <button data-tab="modules" class="nav-tab px-3 py-1.5 rounded font-medium">2. 能力模块专属子 DAG</button>
+        <button id="tab-btn-compare" data-tab="compare" class="nav-tab px-3 py-1.5 rounded font-medium">3. 新旧版本对比审计与变革矩阵</button>
+        <button id="tab-btn-syllabi" data-tab="syllabi" class="nav-tab px-3 py-1.5 rounded font-medium">4. 核心重构模拟大纲与交付链</button>
+        <button id="mobile-inspector-btn" class="md:hidden ml-auto px-2.5 py-1.5 rounded border border-[var(--primary)] text-[var(--primary)] font-medium">详情抽屉</button>
+      </div>
+    </header>
+
+    <!-- Main 2-Pane Layout -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start min-w-0">
+      <main id="main-stage" class="md:col-span-8 min-w-0 space-y-3">
+        <!-- TAB 1: OVERALL 2D SWIMLANE DAG + DRAG SANDBOX -->
+        <section id="view-dag" class="space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-semibold text-[var(--muted-foreground)]">版本视角：</span>
+                <button id="ver-btn-target" data-ver="2027" class="ver-btn px-2.5 py-1 rounded border font-medium">新版模拟方案（拖拽排课）</button>
+                <button id="ver-btn-base" data-ver="2025" class="ver-btn px-2.5 py-1 rounded border font-medium">原版对照（看卡点）</button>
+                <button id="ver-btn-diff" data-ver="diff" class="ver-btn px-2.5 py-1 rounded border font-medium">版本演进 Diff</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="dag-lane-mode" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option id="opt-lane-mod" value="module" selected>泳道：按能力模块</option>
+                  <option id="opt-lane-dom" value="domain">泳道：按学科内容域</option>
+                </select>
+                <select id="dag-edge-mode" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                  <option value="smart" selected>连线：焦点链 + 异常冲突 + 核心主线</option>
+                  <option value="all">连线：全量跨学期依赖</option>
+                  <option value="cross">连线：仅跨模块衔接桥</option>
+                </select>
+                <label class="inline-flex items-center gap-1 cursor-pointer">
+                  <input id="dag-show-gen" type="checkbox" class="accent-[var(--primary)]" />
+                  <span>显示公共通识/数理底座</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Interactive Elective Pool Chooser -->
+            <div id="pool-bar" class="pt-2 border-t border-[var(--border)] space-y-1.5 text-xs"></div>
+
+            <!-- Conflict Alert Banner -->
+            <div id="conflict-banner" class="hidden rounded border border-[var(--error)] p-2 text-xs" style="background:color-mix(in srgb,var(--error) 10%,transparent)"></div>
+
+            <!-- Legend -->
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1.5 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--primary)"></span> 选中焦点 / 实线=跨学期先修</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--chart-1)"></span> 上游先修课程</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--chart-2)"></span> 下游后续赋能</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--warning)"></span> 虚线=同学期并发/挤压</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:var(--error)"></span> 红线=先修倒挂 / 同池冲突</span>
+              <span class="ml-auto font-medium text-[var(--foreground)]">提示：在新版沙盒模式下可直接拖拽课程卡片到 S1–S8 任意学期列，实时验证拓扑</span>
+            </div>
+          </div>
+
+          <!-- Swimlane Grid + SVG Edge Overlay -->
+          <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-2 sm:p-3 overflow-x-auto">
+            <div id="dag-stage" class="relative min-w-[1080px]">
+              <svg id="dag-svg" overflow="visible" class="pointer-events-none absolute inset-0 w-full h-full z-20"></svg>
+              <div id="dag-grid" class="relative z-10"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: 6 MODULE DEDICATED SUB-DAGS -->
+        <section id="view-modules" class="hidden space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-2.5">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">选择能力模块查看专属子 DAG 与跨模块输入/输出契约：</div>
+            <div id="mod-pills" class="flex flex-wrap gap-1.5 text-xs"></div>
+          </div>
+          <div id="mod-detail-stage" class="space-y-3"></div>
+        </section>
+
+        <!-- TAB 3: 2025 vs 2027 AUDIT COMPARISON & LINEAGE MATRIX -->
+        <section id="view-compare" class="hidden space-y-3">
+          <div id="cmp-kpis" class="grid grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <h2 id="cmp-cr-title" class="font-bold text-sm">S1–S8 学分负荷对比</h2>
+                <span class="text-[var(--muted-foreground)]">总分严格保持 185+5</span>
+              </div>
+              <div id="chart-credits" class="w-full overflow-x-auto"></div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <h2 class="font-bold text-sm">S1–S6 集中实践周数对比（消峰填谷）</h2>
+                <span class="text-[var(--muted-foreground)]">目标区间：2–6 周/学期</span>
+              </div>
+              <div id="chart-weeks" class="w-full overflow-x-auto"></div>
+            </div>
+          </div>
+          <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <h2 id="cmp-list-title" class="font-bold text-sm">课程演变清单与重排理由</h2>
+              <div id="cmp-filters" class="flex flex-wrap gap-1"></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-1.5 pr-2">新版新设/重构课程</th>
+                    <th class="py-1.5 px-2">学期·学分</th>
+                    <th class="py-1.5 px-2">所属模块</th>
+                    <th class="py-1.5 px-2">演变类型</th>
+                    <th class="py-1.5 px-2">承接自原版课程</th>
+                    <th class="py-1.5 pl-2">设计意图与解卡点效果</th>
+                  </tr>
+                </thead>
+                <tbody id="cmp-tbody" class="divide-y divide-[var(--border)]"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: 14 REBUILT SYLLABI + 3D PRINTING LINE PBL -->
+        <section id="view-syllabi" class="hidden space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="pbl-chain-title" class="text-sm font-bold">核心课程全栈交付链与综合实践闭环</h2>
+              <span class="text-xs text-[var(--muted-foreground)]">点击任意环节跳转核心大纲</span>
+            </div>
+            <div id="pbl-chain" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+            <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-2.5 space-y-1.5">
+              <div id="syl-list-title" class="text-xs font-semibold text-[var(--muted-foreground)] px-1">核心重构模拟大纲目录</div>
+              <div id="syl-list" class="space-y-1 text-xs"></div>
+            </div>
+            <div id="syl-detail" class="lg:col-span-8 bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-3"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Inspector Drawer -->
+      <aside id="inspector-pane" class="hidden md:block md:col-span-4 bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-3 md:sticky md:top-3 max-h-[88vh] overflow-y-auto min-w-0">
+        <div class="flex items-center justify-between border-b border-[var(--border)] pb-2 text-xs">
+          <span class="font-bold text-sm">课程透视与大纲详情</span>
+          <button id="close-inspector-btn" class="md:hidden px-2 py-0.5 rounded border border-[var(--border)]">返回</button>
+        </div>
+        <div id="inspector-body" class="space-y-3 text-xs"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="export-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:color-mix(in srgb,var(--background) 78%,transparent)">
+    <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg max-w-2xl w-full p-4 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-bold">导出当前模拟排课方案 JSON</h3>
+        <button id="close-export" class="text-xs px-2 py-1 rounded border border-[var(--border)]">关闭</button>
+      </div>
+      <textarea id="export-text" rows="12" readonly class="w-full text-xs font-mono p-2 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></textarea>
+      <div class="flex justify-end gap-2 text-xs">
+        <button id="copy-export" class="px-3 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">复制到剪贴板</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  const RAW = {"meta":{"major":"智能制造工程 (080213T)","baseline":"2025版","target":"2027模拟版 (系统价值闭环重构)","target_short":"2027 模拟版","subtitle":"删冗余IT反哺实操 · 建模Ⅰ/Ⅱ(过程→对象) · 先Linux/DB后上位机 · 电数分设 · ESP32全栈 · 开源3D打印/机械臂/AGV · 工业网络与MES沙盘","badge":"v2 · 185+5分 · 0倒挂 · 实践46.8%","tab4_title":"14 门核心重构大纲 & 3D打印产线PBL","pbl_title":"「建模Ⅰ/Ⅱ · DB → 上位机 → 单机装备 → 网络 MES → 小型 3D 打印产线 PBL 闭环」全栈交付链","default_selected_target":"27JD31408","default_selected_baseline":"25JD31403","default_active_syl":"27JD41402","backUrl":"../../index.html","backLabel":"← 返回专业透视门户","pbl_chain":[{"step":"① 过程→OOP建模","cid":"27JD21402","sub":"S1 Py+C → S2 OOP+C++"},{"step":"② 电工PLC+ESP32","cid":"27JD21403","sub":"S2强电PLC → S4 ESP32"},{"step":"③ S4 DB+大模型","cid":"27JX21804","sub":"S3 Linux → S4 SQL/LLM"},{"step":"④ S5 DB上位机","cid":"27JX31803","sub":"基于DB+AI轻量前端开发"},{"step":"⑤ 装备+网络MES","cid":"27JD31408","sub":"S6三位一体装备+MES沙盘"},{"step":"⑥ 3D打印产线PBL","cid":"27JD41402","sub":"S7 系统集成与闭环交付"}],"kpi_notes":{"credits":"严格对齐 2025 版 185+5（总学时 2960h 不膨胀）","prac":"相比 2025 (1230h / 41.6%) 净增 +154 学时","backward":"控制工程前移 S5，彻底解除 S6 控制→S5 机器人倒挂","conflicts":"清理 3 处同池互斥 + 14 处大纲同学期挤压，砍掉 S7 六选一","s3":"金工实习+开源3D打印实践+思政实践Ⅱ合流 S3，彻底填平 0 周断档","s4":"S4 集中实践从 5 门 10 周爆仓压降至均衡 6 周"}},"compare":{"p2025":{"credits":185.0,"second_class":5,"tot_h":2960,"prac_h":1230,"prac_pct":41.6,"catalog_courses":100,"selected_courses":86,"pool_count":6,"backward_prereqs":1,"pool_conflicts":3,"same_sem_syllabus_prereqs":14,"same_sem_concurrent_total":28,"max_conc_weeks_s1_6":10,"min_conc_weeks_s1_6":0,"sem_stats":{"S1":{"count":13,"credits":27.75,"tot_h":444,"prac_h":120,"conc_w":2},"S2":{"count":14,"credits":28.25,"tot_h":452,"prac_h":140,"conc_w":6},"S3":{"count":12,"credits":24.25,"tot_h":388,"prac_h":134,"conc_w":0},"S4":{"count":13,"credits":26.75,"tot_h":428,"prac_h":294,"conc_w":10},"S5":{"count":11,"credits":25.75,"tot_h":412,"prac_h":142,"conc_w":2},"S6":{"count":12,"credits":24.25,"tot_h":388,"prac_h":114,"conc_w":2},"S7":{"count":8,"credits":12.75,"tot_h":204,"prac_h":126,"conc_w":6},"S8":{"count":2,"credits":10.25,"tot_h":164,"prac_h":160,"conc_w":16},"cross":{"count":1,"credits":5,"tot_h":80,"prac_h":0,"conc_w":0}}},"p2027":{"credits":185.0,"second_class":5,"tot_h":2960,"prac_h":1384,"prac_pct":46.8,"catalog_courses":92,"selected_courses":86,"pool_count":4,"backward_prereqs":0,"pool_conflicts":0,"same_sem_syllabus_prereqs":0,"same_sem_concurrent_total":11,"max_conc_weeks_s1_6":6,"min_conc_weeks_s1_6":2,"sem_stats":{"S1":{"count":13,"credits":27.75,"tot_h":444,"prac_h":144,"conc_w":2},"S2":{"count":13,"credits":27.75,"tot_h":444,"prac_h":132,"conc_w":4},"S3":{"count":15,"credits":27.75,"tot_h":444,"prac_h":212,"conc_w":6},"S4":{"count":11,"credits":23.25,"tot_h":372,"prac_h":186,"conc_w":6},"S5":{"count":11,"credits":22.75,"tot_h":364,"prac_h":154,"conc_w":2},"S6":{"count":11,"credits":23.25,"tot_h":372,"prac_h":200,"conc_w":2},"S7":{"count":9,"credits":17.25,"tot_h":276,"prac_h":196,"conc_w":7},"S8":{"count":2,"credits":10.25,"tot_h":164,"prac_h":160,"conc_w":16},"cross":{"count":1,"credits":5.0,"tot_h":80,"prac_h":0,"conc_w":0}}}},"modules":[{"id":"MOD-ELEC-PLC","o":1,"t":"底层电气与控制","s":"电数分设·控制前移","g":"破解原《电工电子技术》学时不足与知识割裂：S2 电工+驱动+PLC 打通工业强电硬连线，S3 电子技术专攻数模调理，S5 前移《机械控制工程》解开与装备/机器人的先修倒挂。","c":"三相电机驱动实训台、接触器互锁回路、小型PLC实验箱、MATLAB/Python控制仿真","in":["S1 高等数学Ⅰ","S2 高等数学Ⅱ / 线性代数（A）","S4 嵌入式系统与ESP32全栈开发"],"out":["为 S4 ESP32 外设与功率驱动提供电气隔离与信号调理底座","为 S6 智能制造装备与工业网络提供闭环 PID 与 PLC 控制支撑"]},{"id":"MOD-ESP32","o":2,"t":"ESP32嵌入式与感知","s":"ESP32全栈·感知测试","g":"以 ESP32 双核 Wi-Fi/BLE MCU 升级传统《微机原理》，加码至 4.0 学分/44h 实操，配合 S5《智能传感与工业测试》与《ESP32与机电单机创客综合实践》，让学生拥有低成本可 DIY 掌控的边缘硬件节点。","c":"ESP32 / ESP32-CAM 开发板、步进/舵机驱动扩展板、自定义 PCB、多路工业传感器","in":["S1–S2 工程建模Ⅰ/Ⅱ（基础C与C++接口）","S2 电工技术与PLC控制基础","S3 电子技术与系统应用","S3 Linux系统与工业开源环境"],"out":["向 S6 智能制造装备输出可编程边缘控制器与视觉采集节点","向 S5 上位机与 S6 工业网络提供 MQTT/RS485/Wi-Fi 现场联网设备"]},{"id":"MOD-SW-DATA","o":3,"t":"软件数据库与大模型","s":"建模Ⅰ/Ⅱ·先DB后上位机","g":"删去冗余通识《信息技术与人工智能》（释放2学分反哺实操）；将工程建模拆为 S1 Ⅰ（面向过程：基础Python与C）与 S2 Ⅱ（面向对象：Python高阶与C++）；S3 前置必修 Linux，S4 升格必修《工业数据库与大模型》打底，S5 再开展精简务实的《工业上位机与轻量应用开发》，数据结构进阶降为 S5 选修。","c":"Python 科学计算/OOP、C/C++ 硬件接口、Linux 开源工控环境、PostgreSQL/MongoDB/Redis + LLM API","in":["零基础直入 S1 工程建模与科学可视化Ⅰ（含AI协同工具链）","S2 线性代数（A）"],"out":["S1/S2 C与C++底座直接赋能 S4 ESP32 固件开发","S4 DB+LLM 先修支撑 S5 工业上位机开发及 S6 MES/S7 产线集成"]},{"id":"MOD-MECH-TWIN","o":4,"t":"机械力学与虚实数模","s":"淡化手绘·动力学孪生","g":"压缩合并传统手绘《机械制图Ⅰ/Ⅱ》为 S1 3.0学分；S3 前移《三维CAD建模与虚实仿真基础》并同步开启《数字化建模与开源3D打印实践》和《金工实习》，消除 S3 空档；力学融入动力学数值建模；S4–S5 衔接机械设计、工程材料与互换性工艺。","c":"参数化三维 CAD、运动/动力学仿真软件、开源 3D 打印机机械本体拆装与数车/铣床工艺","in":["S1 高等数学Ⅰ / 工程建模Ⅰ(Python动力学入门)","S2 大学物理Ⅰ（融入计算建模）"],"out":["为 S6 智能制造装备提供 3D 打印机/机械臂/AGV 结构设计与公差工艺依据","为 S7 数字孪生与 CPS 提供实体几何与动力学模型"]},{"id":"MOD-EQUIP","o":5,"t":"智能装备与AI视觉","s":"三位一体·先装备后集成","g":"严守『先讲单机装备、再讲产线集成』认知律：S6《智能制造装备技术》加码至 4.0 学分/40h 实操，以开源 3D 打印机、桌面机械臂、AGV 构成三位一体教学实体，同步配备数控实训与人工智能/工业视觉应用。","c":"Klipper/Marlin 开源 3D 打印机、桌面开源机械臂、AGV 小车、开源摄像头视觉模组、数控机床","in":["S3 三维CAD建模与虚实仿真","S4 嵌入式系统与ESP32全栈开发","S5 机械控制工程与系统仿真","S5 智能传感与工业测试"],"out":["向 S7 智能生产线系统集成交付经过单机标定的可控制造单元","向 S7 先进装备协同与 ROS 开发提供运动学与感知接口"]},{"id":"MOD-NET-INTEG","o":6,"t":"工业网络MES与系统集成","s":"网络+MES·3D产线闭环","g":"合并原散落在选修池的《工业网络》《计算机网络》《计算机智能控制》为 S6 必修中枢；在 ERP/MES 之间做减法聚焦 S6 必修《MES与沙盘调度实务》（含排班小游戏沙盘）；S7 合流完成《智能生产线系统集成》与 3 周《小型3D打印产线PBL综合实训》，以稳定性与数据一致性考核交付。","c":"MQTT / OPC UA / Modbus 开源工控网关、轻量级自研 MES + 排班沙盘小游戏、小型 3D 打印+机械臂+ESP32 闭环产线","in":["S3 Linux开源环境","S4 工业数据库（SQL/NoSQL与大模型）","S5 工业上位机开发","S6 智能制造装备技术"],"out":["S7 小型 3D 打印产线 PBL 闭环运行交付","S8 毕业设计软硬件系统工程化落地"]}],"domains":[{"id":"DOM-DRAWING","title":"制图与数字化设计","short":"制图与CAD","is_gen":false,"cidx":1},{"id":"DOM-SW","title":"软件编程与数据计算","short":"软件与数据","is_gen":false,"cidx":1},{"id":"DOM-MECH","title":"机械基础与力学","short":"机械与力学","is_gen":false,"cidx":2},{"id":"DOM-IIOT","title":"工业互联与智能工厂","short":"工业互联/工厂","is_gen":false,"cidx":2},{"id":"DOM-MFG","title":"制造工艺与加工","short":"制造工艺","is_gen":false,"cidx":3},{"id":"DOM-CAPSTONE","title":"专业导论与综合实践","short":"导论与综合","is_gen":false,"cidx":3},{"id":"DOM-MECHATRONICS","title":"机电控制与自动化","short":"机电控制","is_gen":false,"cidx":4},{"id":"DOM-GEN","title":"公共通识与素质","short":"公共通识","is_gen":true,"cidx":4},{"id":"DOM-ROBOT","title":"机器人与智能装备","short":"机器人装备","is_gen":false,"cidx":5},{"id":"DOM-AI","title":"智能感知、诊断与AI","short":"感知与AI","is_gen":false,"cidx":6},{"id":"DOM-MATH","title":"数理基础","short":"数理基础","is_gen":false,"cidx":6}],"pools_2027":[{"id":"SEL27-S5-METHOD","title":"S5 工程方法与算法拓展（3选1）","sem":5,"choose":1,"credits":2.0,"default_pick":"27JD32418"},{"id":"SEL27-S6-EQUIP","title":"S6 装备与控制专项进阶（3选1）","sem":6,"choose":1,"credits":2.0,"default_pick":"27JD32409"},{"id":"SEL27-S7-MFG","title":"S7 先进制造工艺（2选1）","sem":7,"choose":1,"credits":2.0,"default_pick":"27JD32407"},{"id":"SEL27-S7-OPS","title":"S7 智能运维与数字孪生（2选1）","sem":7,"choose":1,"credits":2.0,"default_pick":"27JD32106"}],"pools_2025":[{"id":"SEL-PRO-S5-FOUR-ONE","title":"第五学期专业选修四选一","sem":5,"credits":2.0,"default_pick":"25JD32414"},{"id":"SEL-PRO-S5-THREE-ONE","title":"第五学期专业选修三选一","sem":5,"credits":2.0,"default_pick":"25JX21804"},{"id":"SEL-PRO-S6-TWO-ONE","title":"第六学期专业选修二选一","sem":6,"credits":2.0,"default_pick":"25JD32411"},{"id":"SEL-PRO-S6-THREE-ONE","title":"第六学期专业选修三选一","sem":6,"credits":3.0,"default_pick":"25JD32410"},{"id":"SEL-PRO-S7-TWO-ONE","title":"第七学期专业选修二选一","sem":7,"credits":2.0,"default_pick":"25JD32407"},{"id":"SEL-PRO-S7-SIX-ONE","title":"第七学期专业选修六选一","sem":7,"credits":2.0,"default_pick":"25JD32408"}],"c27":[["25MY11001","思想道德与法治",1,"S1",2.5,40,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11001"],""],["25MY11002","中国近现代史纲要",2,"S2",2.5,40,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11002"],""],["25MY11003","马克思主义基本原理",3,"S3",2.5,40,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11003"],""],["25MY11004","毛泽东思想和中国特色社会主义理论体系概论",4,"S4",2.5,40,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11004"],""],["25MY11005","习近平新时代中国特色社会主义思想概论",5,"S5",3.0,48,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11005"],""],["25MY11006","国家安全教育",6,"S6",1.0,16,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11006"],""],["25MY11007","形势与政策Ⅰ",1,"S1",0.25,4,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11007"],""],["25MY11008","形势与政策Ⅱ",2,"S2",0.25,4,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11008"],""],["25MY11009","形势与政策Ⅲ",3,"S3",0.25,4,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11009"],""],["25MY11010","形势与政策Ⅳ",4,"S4",0.25,4,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11010"],""],["25MY11011","形势与政策Ⅴ",5,"S5",0.25,4,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11011"],""],["25MY11012","形势与政策Ⅵ",6,"S6",0.25,4,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11012"],""],["25MY11013","形势与政策Ⅶ",7,"S7",0.25,4,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11013"],""],["25MY11014","形势与政策Ⅷ",8,"S8",0.25,4,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY11014"],""],["25TS11301","体育Ⅰ",1,"S1",2.0,32,32,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25TS11301"],""],["25TS11302","体育Ⅱ",2,"S2",2.0,32,32,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25TS11302"],""],["25TS11303","体育Ⅲ",3,"S3",2.0,32,32,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25TS11303"],""],["25TS11304","体育Ⅳ",4,"S4",2.0,32,32,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25TS11304"],""],["25TS11501","劳动教育",1,"S1",1.0,16,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25TS11501"],""],["25TS11900","实验室安全教育",1,"S1",1.0,16,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25TS11900"],""],["25WY11301","大学英语Ⅰ",1,"S1",4.0,64,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25WY11301"],""],["25WY11302","大学英语Ⅱ",2,"S2",4.0,64,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25WY11302"],""],["25XS11304","大学生心理健康",1,"S1",2.0,32,16,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25XS11304"],""],["25YS11001","美育教育",3,"S3",1.0,16,8,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25YS11001"],""],["25JY11001","职业发展与就业指导Ⅰ",2,"S2",0.5,8,4,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25JY11001"],""],["25JY11002","职业发展与就业指导Ⅱ",3,"S3",0.5,8,8,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25JY11002"],""],["25JY11003","职业发展与就业指导Ⅲ",6,"S6",1.0,16,8,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25JY11003"],""],["25TS11503","科技文献检索",6,"S6",0.5,8,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25TS11503"],""],["25TS21101","高等数学Ⅰ",1,"S1",4.0,64,0,0,"","DOM-MATH","MOD-BASE-MATH","kept",["25TS21101"],""],["25TS21102","高等数学Ⅱ",2,"S2",4.0,64,0,0,"","DOM-MATH","MOD-BASE-MATH","kept",["25TS21102"],""],["25TS21103","线性代数（A）",2,"S2",3.0,48,0,0,"","DOM-MATH","MOD-BASE-MATH","kept",["25TS21103"],""],["25TS21105","概率论与数理统计",3,"S3",3.0,48,0,0,"","DOM-MATH","MOD-BASE-MATH","kept",["25TS21105"],""],["25TS21201","大学物理Ⅰ（A）",2,"S2",3.0,48,0,0,"","DOM-MATH","MOD-BASE-MATH","upgraded",["25TS21201"],"升级教法：物理定律讲授中融入Python数值计算与工程动力学实例"],["25TS21202","大学物理Ⅱ（A）",3,"S3",3.0,48,0,0,"","DOM-MATH","MOD-BASE-MATH","upgraded",["25TS21202"],"升级教法：物理定律讲授中融入Python数值计算与工程动力学实例"],["25TS21205","大学物理实验Ⅰ",2,"S2",1.0,16,16,0,"","DOM-MATH","MOD-BASE-MATH","kept",["25TS21205"],""],["25TS21206","大学物理实验Ⅱ",3,"S3",1.0,16,16,0,"","DOM-MATH","MOD-BASE-MATH","kept",["25TS21206"],""],["25XS11101","军事理论",1,"S1",2.0,32,16,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25XS11101"],""],["COURSE-GEN-ELECTIVE","通识选修课",8,"cross",5.0,80,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["COURSE-GEN-ELECTIVE"],""],["25MY41001","思想政治理论课社会实践Ⅰ",2,"S2",1.0,16,16,2,"","DOM-GEN","MOD-BASE-GEN","kept",["25MY41001"],""],["25MY41002","思想政治理论课社会实践Ⅱ",3,"S3",1.0,16,16,2,"","DOM-GEN","MOD-BASE-GEN","moved",["25MY41002"],"负载均衡：由超载S4（10周实践）前移至S3，配合S3马原并填补S3集中实践空档"],["25TS41502","劳动教育实践",2,"S2",1.0,16,16,2,"","DOM-GEN","MOD-BASE-GEN","kept",["25TS41502"],""],["25XS41102","军事技能",1,"S1",2.0,32,32,2,"","DOM-GEN","MOD-BASE-GEN","kept",["25XS41102"],""],["25XS51203","创新创业教育",4,"S4",1.0,16,0,0,"","DOM-GEN","MOD-BASE-GEN","kept",["25XS51203"],""],["27JD31407","专业导论（智能制造系统全景）",1,"S1",1.0,16,4,0,"","DOM-CAPSTONE","MOD-NET-INTEG","upgraded",["25JD31407"],"修复原大纲类别标注不一致；引入『底层DIY→单机装备→网络MES→产线集成』全景图谱"],["27JD21104","工程图学与数字化表达",1,"S1",3.0,48,16,0,"","DOM-DRAWING","MOD-MECH-TWIN","merged",["25JD21104","25JD21105"],"淡化纯手工二维制图：将原《机械制图Ⅰ/Ⅱ》(6cr)压缩合并为3.0cr数字化表达"],["27JD21402","工程建模与科学可视化Ⅰ（面向过程：基础Python与C）",1,"S1",3.0,48,28,0,"","DOM-SW","MOD-SW-DATA","merged",["25JD21402","25JX11001","25JX31801"],"删去冗余通识《信息技术与人工智能》(2cr)，将其AI工具入门融入大一并前移至S1，构建面向过程编程底座（基础Python+基础C+动力学建模），释出学分反哺实操课"],["27JD21801","电工技术与PLC控制基础",2,"S2",3.0,48,24,0,"","DOM-MECHATRONICS","MOD-ELEC-PLC","split",["25DZ21804","25DZ21800","25JD32402","25JD32411"],"电数分设第一门并获释出学分反哺+0.5分（+8h实操）：剥离繁琐纯电路计算，前置融入电机驱动、接触器与基础PLC硬软逻辑"],["27JX31801","工程建模与科学可视化Ⅱ（面向对象：Python高阶与C++）",2,"S2",2.5,40,24,0,"","DOM-SW","MOD-SW-DATA","upgraded",["25JX31802","25JD21402"],"承接S1面向过程编程，前移至S2专注实用面向对象（Python高阶设备封装+C++硬件接口基础），轻量化落地不搞过度设计模式"],["27JD21802","电子技术与系统应用",3,"S3",3.0,48,24,0,"","DOM-MECHATRONICS","MOD-ELEC-PLC","split",["25DZ21804","25DZ21800"],"电数分设第二门并获释出学分反哺+0.5分（+8h实操）：专攻数模电路、传感器调理、功率H桥驱动与微型系统Demo"],["27JD21106","三维CAD建模与虚实仿真基础",3,"S3",2.5,40,32,0,"","DOM-DRAWING","MOD-MECH-TWIN","moved",["25JD21106"],"从S4前移至S3消除制图线S3断档；强调机构运动干涉仿真与可制造导出"],["27JD41103","数字化建模与开源3D打印实践",3,"S3",1.0,16,16,2,"","DOM-DRAWING","MOD-MECH-TWIN","upgraded",["25JD41103"],"调整至S3与三维CAD建模同期共振，用开源3D打印实机出件替代纯手工制图实训"],["27TJ21004","工程力学与动力学建模",3,"S3",3.5,56,12,0,"","DOM-MECH","MOD-MECH-TWIN","upgraded",["25TJ21004"],"承接S1/S2 Python数值计算与面向对象封装，直接输出机械臂与机构动力学方程"],["27JX31063","Linux系统与工业开源环境",3,"S3",2.0,32,24,0,"","DOM-SW","MOD-SW-DATA","promoted",["25JX31063"],"从S5三选一升格必修并前移至S3，直接前置保障S4数据库容器部署、ESP32与S7 ROS开发"],["27JD41101","金工实习（含数控与增材体验）",3,"S3",1.5,24,24,2,"","DOM-MFG","MOD-MECH-TWIN","moved",["25JD41101"],"从超载的S4（10周）前移至原本0周集中实践的S3，填补S3空档并为S4机械设计奠基"],["27JD21403","嵌入式系统与ESP32全栈开发",4,"S4",4.0,64,44,0,"","DOM-MECHATRONICS","MOD-ESP32","upgraded",["25JD21403"],"获释出学分反哺+0.5分（+8h实操）：承接S1/S2 C与C++及S3电子，全面转向ESP32驱动、ESP32-CAM边缘视觉与自制扩展PCB"],["27JX21804","工业数据库与数据工程（SQL/NoSQL与大模型）",4,"S4",3.0,48,28,0,"","DOM-SW","MOD-SW-DATA","promoted",["25JX21804"],"核心升格必修并前移至S4（严格先于S5工业应用开发）：讲透SQL权限关系(RBAC)、NoSQL设备状态流及LLM(Text-to-SQL/RAG)对接"],["27JD31114","机械设计基础（含模块化机构设计）",4,"S4",3.5,56,10,0,"","DOM-MECH","MOD-MECH-TWIN","upgraded",["25JD31114"],"衔前移后的S3三维CAD与力学，重点聚焦模块化传动、机械手末端与开源装备结构"],["27JD31106","工程材料与机械制造基础",4,"S4",3.0,48,8,0,"","DOM-MFG","MOD-MECH-TWIN","moved",["25JD31106"],"从S5前移至S4衔接S3金工实习，与机械设计基础同期打通材料与毛坯工艺选型"],["27JD41108","机械设计基础课程设计",4,"S4",1.5,24,24,2,"","DOM-MECH","MOD-MECH-TWIN","kept",["25JD41108"],"保留2周集中课设（同步利用S3已掌握的三维CAD完成装配出图）"],["27JD41404","智能制造软硬件协同编程实践（ESP32+数据库）",4,"S4",1.5,24,24,2,"","DOM-SW","MOD-SW-DATA","upgraded",["25JD41404"],"配合S4 ESP32与工业数据库，完成边缘节点采集→通讯入库落盘联合实训"],["27JD41409","认知实习（智能制造产线与装备）",4,"S4",1.0,16,16,2,"","DOM-CAPSTONE","MOD-NET-INTEG","kept",["25JD41409"],"保留2周；配合金工实习与思政实践Ⅱ外移，S4集中实践总周数由10周降至6周"],["27JX31803","工业上位机与轻量应用开发（基于数据库与AI协同）",5,"S5",2.5,40,26,0,"","DOM-SW","MOD-SW-DATA","merged",["25JX31802","25JX21800"],"精简去过度设计模式并后置于S4数据库之后：用Python面向对象+FastAPI/轻量界面直接连接S4数据库做CRUD权限、设备看板与LLM对接，直通S6 MES"],["27JD31402","机械控制工程与系统仿真",5,"S5",3.0,48,16,0,"","DOM-MECHATRONICS","MOD-ELEC-PLC","moved",["25JD31402","25JD32418"],"关键解倒挂：从S6前移至S5，前置支撑S6智能制造装备/机器人与数控，融入控制仿真"],["27JD21407","智能传感与工业测试技术",5,"S5",2.5,40,16,0,"","DOM-AI","MOD-ESP32","upgraded",["25JD21407"],"衔接S4 ESP32与S3电子技术，聚焦工业信号采集、噪声滤波与边缘特征提取"],["27JD31108","机械制造工艺学",5,"S5",2.5,40,8,0,"","DOM-MFG","MOD-MECH-TWIN","moved",["25JD31108"],"从S6前移至S5，与S6数控编程形成跨学期先修而非同学期挤压"],["27JD31104","互换性与精密测量技术",5,"S5",2.0,32,8,0,"","DOM-MECH","MOD-MECH-TWIN","kept",["25JD31104"],"保持S5，衔接前移至S4的机械设计与工程材料，为S6制造装备精度装配把关"],["27JD31110","液压与气压传动（含气动上下料）",5,"S5",2.0,32,8,0,"","DOM-MECHATRONICS","MOD-ELEC-PLC","moved",["25JD31110"],"从S6前移至S5，补充产线气动吸盘与自动上下料执行机构知识"],["27JD41401","ESP32与机电单机创客综合实践",5,"S5",2.0,32,32,2,"","DOM-MECHATRONICS","MOD-ESP32","upgraded",["25JD41401"],"2周集中实训：用ESP32+摄像头+传感器+步进驱动自制并闭环调试一台微型单机机构"],["27JD51401","专创融合训练（智能制造）",5,"S5",1.0,16,16,0,"","DOM-CAPSTONE","MOD-NET-INTEG","kept",["25JD51401"],"延续创新创业孵化，鼓励结合开源装备创客原型申报竞赛与项目"],["27JD32418","机电系统数字孪生与物理仿真",5,"S5",2.0,32,24,0,"SEL27-S5-METHOD","DOM-MECHATRONICS","MOD-MECH-TWIN","kept",["25JD32418"],"洁净拓展选修：聚焦多物理场虚实建模仿真（不与核心后续冲突）"],["27JX32800","工业算法与数据结构进阶（选修）",5,"S5",2.0,32,16,0,"SEL27-S5-METHOD","DOM-SW","MOD-SW-DATA","demoted_elective",["25JX21800"],"按思路将纯理论数据结构从学科必修降为算法向选修，供偏软件/考研学生选读"],["27JD31405","专业英语与前沿工程文献研读",5,"S5",2.0,32,8,0,"SEL27-S5-METHOD","DOM-CAPSTONE","MOD-NET-INTEG","merged",["25JD31405","25JD32415"],"合并原互斥的《专业英语》与《专业动态课》，消除2025 S5四选一同池冲突"],["27JD31408","智能制造装备技术（3D打印/机械臂/AGV三位一体）",6,"S6",4.0,64,40,0,"","DOM-ROBOT","MOD-EQUIP","promoted",["25JD31403","25JD32408"],"从S7六选一升格并获释出学分反哺+0.5分（+8h实操）：先装备后集成，以开源3D打印机/机械臂/AGV全栈拆装与控制实操"],["27JD31410","计算机智能控制与工业网络",6,"S6",3.5,56,28,0,"","DOM-IIOT","MOD-NET-INTEG","promoted",["25JD32410","25JX21801","25JD32403","25JD32414"],"合并原S5/S6选修中割裂的网络/智控/IoT课升格为S6必修中枢，开源网关在做中学"],["27JD31416","制造执行系统（MES）与沙盘调度实务",6,"S6",3.0,48,28,0,"","DOM-IIOT","MOD-NET-INTEG","promoted",["25JD32416"],"做减法聚焦MES核心（替代分散的ERP/企业管理），用S4数据库+S5上位机+排班沙盘小游戏打透产线执行层"],["27JD31401","人工智能与工业视觉应用",6,"S6",3.5,56,32,0,"","DOM-AI","MOD-EQUIP","upgraded",["25JD31401"],"结合ESP32-CAM与工业相机，聚焦图像缺陷检测、目标识别与AI工程化部署"],["27JD31111","数控技术与加工编程",6,"S6",2.5,40,16,0,"","DOM-MFG","MOD-EQUIP","kept",["25JD31111"],"受S5前移后的控制工程与工艺学完整前置支撑，不再出现同学期先修挤压"],["27JD41107","数控与开源装备加工实训",6,"S6",2.0,32,32,2,"","DOM-MFG","MOD-EQUIP","upgraded",["25JD41107"],"2周集中实训：融合传统数控切削加工与开源G代码运动平台实操"],["27JD32409","工业机器人进阶与离线编程",6,"S6",2.0,32,16,0,"SEL27-S6-EQUIP","DOM-ROBOT","MOD-EQUIP","kept",["25JD32409"],"从原与PLC强冲突的二选一解耦，专注于重载工业臂离线轨迹仿真"],["27JD32405","机器视觉深度检测技术",6,"S6",2.0,32,16,0,"SEL27-S6-EQUIP","DOM-AI","MOD-EQUIP","moved",["25JD32405"],"从S7六选一卡脖子池释放至S6装备视觉进阶方向选修"],["27JD32411","高级PLC与工业运动控制",6,"S6",2.0,32,16,0,"SEL27-S6-EQUIP","DOM-MECHATRONICS","MOD-ELEC-PLC","kept",["25JD32411"],"面向偏大型自动化产线控制学生的高阶运动轴与总线PLC专题"],["27JD31406","智能生产线系统集成技术",7,"S7",3.5,56,36,0,"","DOM-IIOT","MOD-NET-INTEG","promoted",["25JD32406"],"从S7六选一升格核心必修：S6先修完装备+网络+MES，S7专攻工位布局、排班节拍、自动上下料与数字监控联调"],["27JD31404","先进装备协同与ROS系统开发",7,"S7",3.0,48,48,0,"","DOM-ROBOT","MOD-EQUIP","upgraded",["25JD31404"],"受S3 Linux+S6装备/网络完整前置保障，全学时实战多装备ROS2调度与自动上下料"],["27JD41402","智能制造综合实训（小型3D打印产线PBL闭环）",7,"S7",3.0,48,48,3,"","DOM-CAPSTONE","MOD-NET-INTEG","upgraded",["25JD41402"],"贯穿性3周PBL大实训：学生利用自制小型3D打印产线(打印+机械臂+ESP32+摄像头+MES)模拟排班、试产、追溯与稳定性交付"],["27JD41407","毕业实习（智能制造）",7,"S7",2.0,32,32,4,"","DOM-CAPSTONE","MOD-NET-INTEG","kept",["25JD41407"],"保留4周企业现场工程实习，带着S6已掌握的MES与系统集成知识下厂对照"],["27JD31420","专业就业能力提升（智能制造）",7,"S7",1.0,16,8,0,"","DOM-CAPSTONE","MOD-NET-INTEG","kept",["25JD31406"],"延用S7工程项目复盘与工程面试指导（注：编号重排避开系统集成编码）"],["27JD31421","学术论文与工程文档写作",7,"S7",0.5,8,0,0,"","DOM-CAPSTONE","MOD-NET-INTEG","kept",["25JD31408"],"强化系统集成交付中的工程文档、API接口说明书与毕业论文规范"],["27JD32407","增材制造深度工艺与多材料打印",7,"S7",2.0,32,12,0,"SEL27-S7-MFG","DOM-MFG","MOD-EQUIP","kept",["25JD32407"],"保留与特种加工同域二选一：深入光固化/金属增材工艺参数优化"],["27JD32105","特种加工技术",7,"S7",2.0,32,12,0,"SEL27-S7-MFG","DOM-MFG","MOD-EQUIP","kept",["25JD32105"],"保留同域二选一：电火花、激光微加工与超声复合加工"],["27JD32106","智能装备故障诊断与预测性维护",7,"S7",2.0,32,12,0,"SEL27-S7-OPS","DOM-AI","MOD-NET-INTEG","kept",["25JD32106"],"从原S7六选一释放：基于振动/声学/视觉时序信号的健康状态监测（PHM）"],["27JD32417","信息物理系统（CPS）与数字孪生工厂",7,"S7",2.0,32,12,0,"SEL27-S7-OPS","DOM-IIOT","MOD-NET-INTEG","kept",["25JD32417"],"从原S7六选一释放：产线高保真虚实映射与仿真推演"],["27JD41408","毕业设计（论文/软硬件系统交付）",8,"S8",10.0,160,160,16,"","DOM-CAPSTONE","MOD-NET-INTEG","upgraded",["25JD41408"],"16周工程价值闭环交付：不再只评纸面论文，重点考核可运行系统稳定性、数据一致性与工程文档"]],"e27":[["25TS21101","25TS21102","prerequisite_of","微积分进阶"],["25TS21102","25TS21105","prerequisite_of","概率统计数理底座"],["25TS21101","27TJ21004","prerequisite_of","微积分支撑动力学建模"],["25TS21201","27TJ21004","prerequisite_of","力学物理与计算建模"],["25TS21103","27JD31402","prerequisite_of","状态空间矩阵底座"],["25TS21103","27JD31401","prerequisite_of","AI矩阵与特征向量"],["27JD21801","27JD21802","prerequisite_of","电数分设递进（强电逻辑→电子系统）"],["27JD21801","27JD31402","prerequisite_of","电机驱动模型→控制工程"],["27JD21801","27JD31110","prerequisite_of","电气与PLC逻辑支撑气动阀控"],["27JD21801","27JD32411","prerequisite_of","基础PLC→高级运动PLC"],["27JD21802","27JD21403","prerequisite_of","调理/H桥电路支撑ESP32驱动设计"],["27JD21802","27JD21407","prerequisite_of","传感器信号调理与采集接口"],["27JD21402","27JX31801","prerequisite_of","面向过程(Python+C)→面向对象(Python高阶+C++)"],["27JD21402","25TS21201","prerequisite_of","S1 Python数值与动力学计算支撑S2大学物理"],["27JD21402","27JX31063","prerequisite_of","脚本与命令行工具→S3 Linux开源环境"],["27JD21402","27TJ21004","prerequisite_of","Python数值求解融入S3工程动力学"],["27JX31801","27JD21403","prerequisite_of","C/C++硬件接口编码→S4 ESP32固件全栈"],["27JX31801","27JX21804","prerequisite_of","Python面向对象封装→S4数据库ORM与LLM接口"],["27JX31801","27JD21407","prerequisite_of","Python科学计算→S5智能传感滤波"],["27JX31801","27JX32800","prerequisite_of","编程与对象底座→S5工业算法进阶选修"],["27JX31801","27JD31401","prerequisite_of","Python高阶对象→S6 AI与工业视觉部署"],["27JX31063","27JX21804","prerequisite_of","S3 Linux容器与环境前置支撑S4数据库部署"],["27JX31063","27JD31410","prerequisite_of","Linux环境支撑开源工控网关"],["27JX31063","27JD31404","prerequisite_of","ROS2强依赖Linux开源系统"],["27JX21804","27JX31803","prerequisite_of","关键修正：先S4工业数据库(SQL/NoSQL+LLM)→再S5工业上位机应用开发"],["27JX21804","27JD31416","prerequisite_of","SQL RBAC权限/NoSQL状态流+LLM驱动MES"],["27JX21804","27JD31406","prerequisite_of","产线数据库+LLM支撑全栈系统集成"],["27JX31803","27JD31416","prerequisite_of","S5轻量上位机与权限交互直通S6 MES开发"],["27JX31803","27JD31406","prerequisite_of","上位机监控与数据接口接入S7产线集成"],["27JD21403","27JD21407","prerequisite_of","ESP32驱动与ADC采样支撑测试技术"],["27JD21403","27JD41401","prerequisite_of","ESP32全栈能力→单机创客实训"],["27JD21403","27JX31803","prerequisite_of","ESP32串口/MQTT设备端→S5上位机联调"],["27JD21403","27JD31408","prerequisite_of","底层运动控制板与串口驱动"],["27JD21403","27JD31410","prerequisite_of","ESP32 Wi-Fi/MQTT/RS485接入工业网"],["27JD21407","27JD31401","prerequisite_of","边缘采集特征→AI状态识别"],["27JD21407","27JD32106","prerequisite_of","振动/温度测试→预测性维护"],["27JD41401","27JD31408","prerequisite_of","单机创客原型→三位一体装备"],["27JD21104","27JD41103","prerequisite_of","工程图学表达→S3开源3D打印切件实践"],["27JD21104","27JD21106","prerequisite_of","二维表达→三维CAD参数化建模"],["27JD21106","27JD31114","prerequisite_of","三维装配体支撑模块化机构设计"],["27JD21106","27JD41108","prerequisite_of","三维出图支撑机械设计课设"],["27JD41101","27JD31106","prerequisite_of","金工加工经验→工程材料选型"],["27TJ21004","27JD31114","prerequisite_of","静/动力学载荷→机械零件与机构设计"],["27TJ21004","27JD31402","prerequisite_of","动力学方程→机械控制工程"],["27JD31114","27JD31104","prerequisite_of","机构设计→公差精度与精密测量"],["27JD31106","27JD31108","prerequisite_of","材料热处理→制造工艺路线"],["27JD31108","27JD31111","prerequisite_of","工艺规程先修支撑数控编程"],["27JD31108","27JD41107","prerequisite_of","制造工艺→数控实训"],["27JD31104","27JD31408","prerequisite_of","精密公差保障3D打印机与机械臂装配"],["27JD31402","27JD31408","prerequisite_of","S5机械控制前移→解倒挂直接支撑S6智能装备"],["27JD31402","27JD31111","prerequisite_of","S5控制理论→消除S6数控技术同学期挤压"],["27JD31402","27JD31410","prerequisite_of","控制闭环→计算机智能控制与工业网络"],["27JD31110","27JD31406","prerequisite_of","气动吸盘与上下料机构→产线集成"],["27JD31408","27JD31404","prerequisite_of","单机三位一体装备→多装备ROS系统开发"],["27JD31408","27JD31406","prerequisite_of","先装备后集成：可控单机→产线工位协同"],["27JD31408","27JD41402","prerequisite_of","开源3D打印机+机械臂实体进入S7产线PBL"],["27JD31408","27JD32407","prerequisite_of","桌面3D打印基础→多材料增材进阶"],["27JD31401","27JD31406","prerequisite_of","视觉质检识别→产线监控异常闭环"],["27JD31401","27JD41402","prerequisite_of","摄像头视觉接入小型3D打印产线"],["27JD31407","27JD41409","prerequisite_of","专业全景→企业认知实习"],["27JD31410","27JD31406","prerequisite_of","MQTT/OPC UA工业网络→产线互联联调"],["27JD31410","27JD31404","prerequisite_of","网络通信与边缘控制→ROS协同"],["27JD31410","27JD41402","prerequisite_of","开源工控网关支撑3D打印产线实时监控"],["27JD31410","27JD32417","prerequisite_of","工业网络采集→CPS数字孪生工厂"],["27JD31416","27JD31406","prerequisite_of","MES工单/RBAC/沙盘排班→产线执行调度"],["27JD31416","27JD41402","prerequisite_of","自研轻量MES驱动S7小型3D打印产线PBL"],["27JD31406","27JD41408","prerequisite_of","产线系统集成能力→毕业设计交付"],["27JD31404","27JD41408","prerequisite_of","多装备协同→毕业设计软件硬件栈"],["27JD41402","27JD41408","prerequisite_of","小型产线PBL闭环→毕业设计工程化交付"],["27JD41407","27JD41408","prerequisite_of","毕业实习工程课题→毕业设计"],["27JD31421","27JD41408","prerequisite_of","工程文档与论文规范→毕业答辩"],["27JD21106","27JD41103","concurrent_support","S3 三维CAD与开源3D打印实践同期共振"],["27JD21403","27JD41404","concurrent_support","S4 ESP32与数据库协同落盘实践同步"],["27JX21804","27JD41404","concurrent_support","S4 工业数据库与ESP32协同落盘实践同步"],["27JD31114","27JD41108","concurrent_support","S4 机械设计与课设同步"],["27JD21407","27JD41401","concurrent_support","S5 智能传感配合ESP32单机创客"],["27JD31111","27JD41107","concurrent_support","S6 数控理论与实训同期配合"],["27JD31406","27JD41402","concurrent_support","S7 系统集成与小型3D打印产线PBL同期共振"],["27JD31404","27JD41402","concurrent_support","S7 ROS协同接入小型3D打印产线PBL"],["25MY11001","25MY11002","prerequisite_of","培养方案流程图(→)"],["25MY11002","25MY11003","prerequisite_of","培养方案流程图(→)"],["25MY11003","25MY11004","prerequisite_of","培养方案流程图(→)"],["25MY11004","25MY11005","prerequisite_of","培养方案流程图(→)"],["25MY11005","25MY11006","prerequisite_of","培养方案流程图(→)"],["25JY11001","25JY11002","prerequisite_of","培养方案流程图(→)"],["25JY11002","25XS51203","prerequisite_of","培养方案流程图(→)"],["25MY11001","25MY41001","prerequisite_of","实践环节衔接"],["25MY11002","25MY41001","concurrent_support","实践环节衔接"],["25MY11003","25MY41002","concurrent_support","实践环节衔接"],["25TS11501","25TS41502","prerequisite_of","实践环节衔接"],["25XS11101","25XS41102","concurrent_support","实践环节衔接"]],"syl":{"27JD21402":{"pos":"2027 方案全新重构的大一上计算与编程起点（合并删除原 2 学分拼盘课《信息技术与人工智能》并前移至 S1）：定位为纯粹清晰的『面向过程编程』底座（基础 Python + 基础 C），同步融入 AI 工具协同与物理动力学建模可视化，让大一新生既有 AI 实用工具能力，又为 S2 面向对象、物理建模和硬件 C 打牢根基。","car":"Python（NumPy / Matplotlib）、轻量级 C 编译器（GCC / VS Code）、大语言模型编程助手","ass":"工程数据处理与可视化小作品（35%）+ 面向过程 Python/C 基础算法与串口帧解析上机（45%）+ AI 协同代码规范审查（20%）。","u":[["第一单元 工程工具链与 AI 协同编程起步",4,6,"替代原《信息技术与人工智能》：本地开发环境配置、CSV/JSON 工程数据读写、用 LLM 辅助拆解报错与检查边界条件"],["第二单元 面向过程 Python 核心：流程、函数与脚本工程化",5,7,"变量、列表/字典、分支循环与模块化函数分解，将重复手工实验数据处理自动化"],["第三单元 面向过程 C 语言基础：内存、数组、结构体与指针初探",6,8,"强类型存储机制、位运算与字节解析、指针基础与定长缓冲区，直通后续单片机/ESP32 底层编码"],["第四单元 科学计算（NumPy/Matplotlib）与动力学建模可视化",5,7,"曲线拟合、数值微积分与刚体抛体/单自由度振动动力学可视化，直接支撑 S2《大学物理》与 S3《工程力学》"]]},"27JX31801":{"pos":"承接 S1《工程建模Ⅰ（面向过程）》的 S2 进阶核心：明确转向『面向对象编程（OOP）』（以 Python 高阶对象编程为主线 + C++ 面向硬件与嵌入式驱动接口），完全摒弃过于超前的 CS 抽象设计模式八股，立足智能制造『把电机、传感器、打印机封装成清晰可调对象』。","car":"Python 面向对象工程套件、C++（面向嵌入式驱动类库开发）、物理运动学/设备仿真案例库","ass":"Python 面向对象设备仿真原型（45%）+ C++ 硬件外设封装类库实操（35%）+ 模块边界与测试规范（20%）。","u":[["第一单元 从面向过程到面向对象：设备抽象（Python OOP 基础）",4,6,"为什么要用对象管装备：以 `Motor`、`Sensor`、`Printer3D` 为例封装状态属性与动作方法，体会数据与行为绑定"],["第二单元 Python 高阶特性与多设备协同仿真模型",4,6,"继承与组合复用、异常安全捕获、回调机制与多设备节拍仿真对象建模"],["第三单元 C++ 面向对象与嵌入式外设驱动类封装",5,7,"对比 C 结构体与 C++ 类：构造函数资源管理（RAII）、驱动接口基类封装，直连 S4 ESP32 固件库阅读与编写"],["第四单元 轻量化实用模式与工程代码规范实训",3,5,"仅讲工程最常用的有限状态机（FSM）与简单配置对象管理设备启停/故障态，为 S4 数据库 ORM 与 S5 上位机铺路"]]},"27JD21801":{"pos":"电数分设改革第一门专业底层电气核心课（获释出学分反哺至 3.0 cr / 24h 实操）：剥离繁琐网络分析定理，在 S2 阶段直接打通强电供电安全、三相电机驱动、继电器—接触器硬连线与小型 PLC 控制逻辑，破解原《电工电子技术》学时不足与电机/PLC 滞后痛点。","car":"三相异步/步进电机驱动实训台、空气开关与接触器互锁盘、开关量光电/接近传感器、小型开源/国产教学 PLC","ass":"实操接线排故与互锁测试（40%）+ 小型 PLC 控制工程任务验收（45%）+ 安全与回路分析平时测验（15%），不考死记公式推导。","u":[["第一单元 工业供配电安全与电路工程基础",6,2,"直流/单相/三相交流供电拓扑、保护接地与漏电保护、工业线径选型与万用表/钳形表规范测试"],["第二单元 继电器—接触器逻辑与电机启保停驱动（加码实操）",6,8,"异步/步进/直流电机原理、热继电器过载保护、正反转机械/电气双互锁回路接线与故障排查实操"],["第三单元 工业开关量传感与执行元件接口",6,2,"NPN/PNP 光电/磁性/接近开关接线、气动电磁阀与指示灯工业 I/O 标准信号电平配线"],["第四单元 小型 PLC 扫描机制与单工位梯形图综合实战（加码实操）",6,12,"PLC I/O 映射、自锁/定时器/计数器状态机、用 PLC 替代物理继电器完成单工位上下料与急停联锁交付"]]},"27JD21802":{"pos":"电数分设改革第二门课（获释出学分反哺至 3.0 cr / 24h 实操）：承接 S2 强电硬逻辑，在 S3 专注模拟调理、功率开关驱动与数字逻辑接口，面向『传感器怎么读准确、电机/阀门怎么低功耗高频驱动』的工程系统应用，直接支撑 S4 ESP32 全栈硬件开发。","car":"直流稳压/MOSFET H 桥驱动板、运算放大器调理电路面包板、示波器/逻辑分析仪、微型模拟闭环调速 Demo","ass":"硬件信号调理与驱动电路实测报告（45%）+ 逻辑分析仪排故实操（35%）+ 电路读图与器件选型评估（20%）。","u":[["第一单元 半导体开关器件与功率电机驱动（MOSFET/H 桥）（加码实操）",6,6,"LDO 与 DC-DC 降压电源、MOSFET/光耦隔离开关、PWM 调速与 H 桥正反转防直通焊接调试"],["第二单元 运放信号调理与工业抗干扰滤波（加码实操）",6,6,"电桥/热敏/应变片微弱信号放大、RC/有源低通滤波、4-20mA 电流环抗工频干扰实测"],["第三单元 数字逻辑电平、ADC/DAC 与工业总线物理层",6,4,"3.3V/5V/24V 电平转换、ADC 分辨率与采样保持、UART/RS485 差分收发器时序抓取"],["第四单元 传感器—驱动—闭环微型电子系统集成 Demo（加码实操）",6,8,"搭建无单片机纯硬件闭环限位+过流保护+调速驱动小板，提交示波器完整波形与 BOM 清单"]]},"27JD21106":{"pos":"将原 S4《三维绘图》前移至 S3，紧随 S1 工程图学并与 S3 开源 3D 打印实践同期共振，替代重手绘训练模式；聚焦参数化三维结构设计、模块化装配体运动/动力学仿真与可制造导出，消灭 S3 制图断档，并直接服务 S4 机械设计课程设计与 S6 装备拆装。","car":"参数化三维 CAD 套件、桌面 3D 打印机/二指机械手三维装配源工程、有限元轻量化校核工具","ass":"模块化装配体工程交付（40%）+ 机构运动干涉与仿真视频分析（35%）+ 面向 3D 打印/CNC 规范导出审查（25%）。","u":[["第一单元 参数化特征建模与变量驱动规范",2,6,"草图完全约束、参数方程联动标准件库、杜绝散乱特征树的工业协同建模规范"],["第二单元 模块化机构装配体与运动副约束",2,8,"以小型 3D 打印机 CoreXY/龙门模组与抓料机械手为例，定义旋转/滑移配合与极限位约束"],["第三单元 虚拟装配干涉检查与刚体运动/动力学仿真",2,10,"与 S3《工程力学与动力学建模》协同，导出质量惯量参数、仿真末端运动包络与碰撞检测"],["第四单元 面向增材与数控的数字化交付导出（DFM）",2,8,"公差间隙留设、STEP/STL 网面导出修复、直接向 S3 3D 打印实践交付可打印件与 BOM"]]},"27JD21403":{"pos":"2027 方案底层物联网与感知核心载体（获释出学分反哺至 4.0 cr / 44h 实操）：承接 S1/S2 C 与 C++ 及 S3 电子/Linux，全面升级原《微机原理及接口技术》，转向双核 Wi-Fi/BLE 的 ESP32 与 ESP32-CAM 全栈开发，结合 AI 辅助编程快速掌握外设驱动、边缘视觉与通讯接入。","car":"ESP32-S3 / ESP32-CAM 开发板、步进驱动 TMC2209/A4988、增量编码器、I2C OLED、自制传感扩展底板","ass":"ESP32 多任务硬件驱动联调验收（40%）+ ESP32-CAM 与 MQTT 远程控制交付（40%）+ 自定义扩展 PCB 与引脚文档质量（20%）。","u":[["第一单元 ESP32 硬件架构、FreeRTOS 多任务与 AI 辅助固件链",4,6,"ESP-IDF/Arduino/PlatformIO 工程构建、FreeRTOS 任务队列同步、AI 辅助阅读芯片手册与生成测试桩"],["第二单元 外设全栈驱动：PWM、编码器测速与步进脉冲控制（加码实操）",4,10,"GPIO 外部中断、PCNT 硬件脉冲计数、LED PWM 与步进电机梯形加减速精准定位联调"],["第三单元 工业总线与无线联网：SPI/I2C/RS485/MQTT",4,8,"SPI 屏幕/IMU、Modbus-RTU over RS485 主从站轮询、Wi-Fi 断线重连与 MQTT JSON 状态上报"],["第四单元 ESP32-CAM 摄像头图像采集与轻量边缘视觉（加码实操）",4,10,"OV2640 摄像头流采集、HTTP MJPEG 视频推流、工位料位二维码/色块现场边缘识别触发"],["第五单元 定制传感器扩展 PCB 与软硬闭环综合验收（加码实操）",4,10,"2 层硬件底板原理图/PCB 绘制、焊接排故并与 S4 数据库落盘打通，交付可烧录固件仓库"]]},"27JX21804":{"pos":"2027 方案『数据结构让位数据库』战略升格并前移至 S4 的核心课（严格先于 S5《工业上位机与轻量应用开发》）：针对 MES 权限控制、多设备实时状态存储及大模型数据查询三大工业痛点，系统讲授关系型数据库（SQL/RBAC）、非关系型/时序库（NoSQL）与 LLM 数据工程闭环。","car":"Docker + PostgreSQL、MongoDB / Redis / InfluxDB、Python 数据接口、LLM（Function Calling / RAG / Text-to-SQL）","ass":"MES 业务表结构与 RBAC 权限设计交付（35%）+ 时序/文档混合查询与高并发测试（35%）+ LLM 自然语言查产线系统（30%）。","u":[["第一单元 关系型数据库与 MES 核心 Schema 设计",6,6,"三范式与反范式权衡、物料 BOM 树、工单—工序—工位追踪表、多角色 RBAC 权限表与外键约束"],["第二单元 SQL 高级查询、事务 ACID 与工业并发安全",4,6,"防止多工位并发扫码重复过站（乐观/悲观锁与事务隔离）、索引调优与慢查询分析"],["第三单元 非关系型数据库（NoSQL）与实时设备状态流",4,8,"文档库（MongoDB）存异构工艺配方、Redis 缓存产线实时心跳与告警状态、时序库存传感器高频波形"],["第四单元 大语言模型（LLM）与工业数据协同工程",6,8,"基于 Schema 约束的安全 Text-to-SQL 查询、设备维修手册 RAG 向量检索与 Python ORM 数据访问接口"]]},"27JX31803":{"pos":"精简务实版 S5 应用开发核心课（取代原偏重抽象软件工程的课程，明确后置于 S4 数据库与 ESP32 之后）：在学生已经掌握 SQL/NoSQL 数据库和单片机硬件的前提下，专注于用 Python 面向对象 + 轻量 Web/上位机快速打造能登录、能控机、能读写数据库、能调大模型的真实工业前端应用。","car":"Python（FastAPI / 轻量 Web 看板或桌面 UI）、S4 PostgreSQL/Redis 客户端、ESP32 串口/MQTT、LLM API","ass":"带权限管控的工业设备上位机应用交付（50%）+ ESP32 实时采数入库稳定性联调（30%）+ AI 协同开发与接口文档（20%）。","u":[["第一单元 数据库驱动的工业上位机架构与接口映射",4,6,"承接 S4 数据库与 S2 面向对象，用 Python ORM 对接工单、BOM 与设备历史状态表，彻底理顺数据流向"],["第二单元 轻量级工业控制看板与 RBAC 操作员权限页面",4,6,"FastAPI 后端 + 轻量浏览器/桌面操作台，区分管理员配方下发与操作员扫码报工权限"],["第三单元 硬件采集入库实战：ESP32/摄像头实时接入上位机",3,7,"异步接收 S4 ESP32 的 MQTT/串口状态帧与摄像头异常截图，断网本地缓存、重连后自动补传落库"],["第四单元 AI 协同开发与大模型工单/异常问答对接",3,7,"利用 LLM 辅助生成数据校验与接口测试代码，在上位机嵌入自然语言异常检索按钮，无缝喂给 S6 MES"]]},"27JD31402":{"pos":"关键前移 1 学期的控制基石：从 S6 前移至 S5，彻底消除 2025 版对《机器人》的先修倒挂与对《数控》的同学期挤压；修正原大纲简介误植力学文字的错误，强化基于 Python/Simulink 的系统建模与实物 PID 整定。","car":"Python control 库 / Simulink、直流编码器电机/摆臂实物控制平台、PID 阶跃响应实时绘图上位机","ass":"控制系统建模仿真对比（35%）+ 实物闭环 PID 参数现场整定与抗扰实验（45%）+ 频域与稳定性分析报告（20%）。","u":[["第一单元 机电系统物理方程、拉普拉斯变换与传递函数",8,2,"承接 S3 动力学与 S2 电机模型，建立直流电机—丝杠/机械臂关节系统数学传递函数"],["第二单元 时域瞬态响应与频域 Bode/Nyquist 稳定性分析",8,2,"一/二阶系统阻尼比与超调量、劳斯判据、相位裕度与带宽物理意义直观解析"],["第三单元 经典 PID 控制律与前馈—串级校正设计",8,6,"比例/积分饱和抑制/微分先行、齐格勒—尼科尔斯整定、位置—速度双闭环串级控制"],["第四单元 离散数字控制（Z 变换）与嵌入式闭环实测",8,6,"在 Python 仿真与 S4 ESP32 电机实机上编写增量式 PID，实测加负载阶跃响应与稳态误差"]]},"27JD31408":{"pos":"贯彻『先装备后集成』理念的核心支柱课（获释出学分反哺至 4.0 cr / 40h 实操）：合流原 S5 机器人与 S7 六选一装备课并稳定在 S6；以学生可控可 DIY 的开源 3D 打印机、开源机械臂与 AGV 为三位一体实验对象，彻底吃透单机运动学、固件驱动与局部控制。","car":"开源 Klipper/Marlin FDM 3D 打印机、4/6 轴桌面开源机械臂（含电/气爪）、差速/麦轮开源移动机器人（AGV）","ass":"单机开源装备组装、标定与精度测试报告（35%）+ 机械臂逆运动学/G代码底层二次开发（45%）+ 技术原理答辩（20%）。","u":[["第一单元 智能制造装备三位一体架构与机电拆解规范",6,4,"理解『可执行可反馈可联网』的单机装备定义，拆解传动链、限位、功率级与控制器边界"],["第二单元 开源 3D 打印机全栈解析（结构/固件/切片/G代码）（加码实操）",6,10,"CoreXY 与步进调平算法、Klipper 输入整形抑振（衔接 S5 控制工程）、自定义 G 代码宏与断料续打实操"],["第三单元 开源桌面机械臂运动学、轨迹规划与末端执行（加码实操）",6,14,"DH 参数建模、解析/数值逆解、关节空间样条插值避碰、结合气爪完成反复高精度定点取放标定"],["第四单元 开源 AGV/AMR 底盘运动学与局部导航控制（加码实操）",6,12,"两轮差速与全向轮运动分解、编码器—IMU 融合里程计、二维码/磁条工位精准停靠与调优"]]},"27JD31410":{"pos":"系统集成神经中枢必修课：合并原 S5 物联网与 S6 三选一互斥网络/智控课程；面向开源硬件+单机装备，通过搭建真实可用但可控的开源工控网络网关，在『做中学』贯通从现场总线、IP 网络到计算机智能控制的全链协议。","car":"开源工控树莓派/Linux 网关、Modbus/CAN 总线节点、ESP32 MQTT 客户端、OPC UA Server、Wireshark 抓包与监控仪表盘","ass":"多协议工控网关部署与丢包重传压力测试（45%）+ 计算机实时闭环与远程指令下发（35%）+ 网络拓扑与协议规范文档（20%）。","u":[["第一单元 工业控制网络架构与现场总线（Modbus / CAN）",8,4,"OT/IT 分层与延迟需求对比、RS485 Modbus-RTU 帧解析、CAN 总线仲裁与多节点总线实测"],["第二单元 工业以太网、TCP/IP 与安全隔离规划",6,6,"子网划分与 VLAN 隔离产线监控流/控制流、Socket 编程心跳保活与 Wireshark 帧级故障定位"],["第三单元 MQTT 与 OPC UA 统一信息模型及开源网关",6,10,"Topic 命名规范（ISA-95）、QoS 级别选型、OPC UA 地址空间建模并接入 Klipper 打印机与机械臂"],["第四单元 计算机智能控制律与多节点边缘监控联动",8,8,"计算机采样周期抖动补偿、边缘状态监测与告警规则引擎、实现手机/浏览器实时查看多台装备状态"]]},"27JD31416":{"pos":"制造管理执行层『减法聚焦』重塑课：不将学生精力分散在多门企业管理/ERP 理论中，而是围绕制造现场最核心的 MES 系统吃透原理，利用 S4 数据库 + S5 工业上位机 + 排班小游戏沙盘，让学生真正做出并跑通一套带权限和追溯的轻量级 MES。","car":"Python/Web 轻量 MES 开发模板、S4 PostgreSQL+Redis 数据库、交互式产线排班小游戏沙盘、扫码枪/二维码标签","ass":"排班小游戏瓶颈分析报告（20%）+ 自研轻量 MES 权限/工单/追溯全功能验收（60%）+ 数据一致性测试与 LLM 辅助看板（20%）。","u":[["第一单元 从 ERP 到 MES：制造执行大脑的核心业务闭环",6,4,"精准厘清 ERP 计划边界与 MES 执行核心：BOM、工艺路线、工单拆解、派工与报工"],["第二单元 MES 数据权限（RBAC）、状态机与防错追溯工程",4,8,"基于 S4 数据库设计管理员/班长/操作员权限隔离，实现工单状态机流转、跳工序防呆拦截"],["第三单元 车间排班、节拍瓶颈与小游戏沙盘调度实验",4,8,"先通过交互式排班小游戏体会换线代价、WIP 堆积与瓶颈工位（TOC），再算法验证排程优劣"],["第四单元 轻量自研 MES 与开源单机/摄像头异常接入联调",6,8,"基于 S6 工业网络读取开源 3D 打印机打印进度与完成信号，自动扣减料盘库存并支持 LLM 问答生产日报"]]},"27JD31406":{"pos":"严格兑现『先单机装备、再系统集成』的高阶集成必修：从 S7 六选一全面升格；利用已学好的单机装备、工业网络与 MES，专门攻克多机工位布局、节拍匹配、自动上下料、异常监管与真实微产线集成调试全流程。","car":"多工位集成沙盘台（桌面 3D 打印机+机械臂+ESP32 传送/气动上料站+工业相机）、Modbus/MQTT/OPC UA 总线","ass":"产线工位布局与节拍平衡设计方案（30%）+ 自动上下料全流程不中断集成验收（50%）+ 急停安全与故障恢复文档（20%）。","u":[["第一单元 产线工位空间规划与节拍平衡工程法则",6,4,"为什么必须先装备后集成：计算工作空间可达包络、周期节拍瓶颈与缓存区容量规划"],["第二单元 开源机械臂—3D 打印机—气动/传输带自动上下料联调",4,10,"硬件 I/O 握手与软协议互锁、打印冷却等待调度、机械臂自动铲件/抓取转运防撞编程"],["第三单元 多源监控融合：摄像头质检、网络状态与数字监控看板",4,12,"融合 S6 AI 视觉检测与 ESP32-CAM 监控流，发现翘边/炒面/缺料即时触发产线暂停告警"],["第四单元 工业级安全联锁、故障注入恢复与全栈集成交付",6,10,"模拟断网、急停、夹取失败等现场异常，完成断点续产、状态清零复位与标准联调核验单"]]},"27JD41402":{"pos":"2027 方案毕业前最核心的贯穿性『小型 3D 打印产线』PBL 综合实战课（3 周 48 学时）：打通全专业 6 大能力模块，学生在真实可控的 DIY 迷你智能产线上完成从接单排班、自动打印、机械臂转运、视觉检品到 MES 追溯的工程闭环交付。","car":"小型智能 3D 打印产线实体（多台开源 3D 打印机+机械臂+ESP32 感知控制节点+摄像头质检+自研 MES+LLM 助手）","ass":"完全面向工程价值交付（不考标准答案试卷）：产线连续运行稳定性（40%）+ 数据库/MES/实物台账数据 100% 一致性（35%）+ 工程架构与运维文档规范性（25%）。","u":[["第一阶段 产线硬件集群搭建、传感器标定与单机通电复核",0,8,"小组领用并复核 3D 打印机、机械臂、传送/上下料滑台与 ESP32+摄像头工位，校准坐标系与零点"],["第二阶段 工业网络打通与跨装备自动上下料控制编排",0,12,"部署开源工控网关与 MQTT/ROS 调度节点，实现订单自动分发打印→冷却推料→机械臂取件质检入库"],["第三阶段 轻量 MES 排班、RBAC 权限审计与 LLM 异常助手接入",0,14,"先在沙盘模拟验证混批排班，再切换真机实际打印订单；所有状态、缺陷照片与工时实时落库并支持 LLM 查账"],["第四阶段 连续试产压力测试与『稳定性—一致性—文档』三维验收",0,14,"连续运行多批次混合订单试生产，现场随机抽检断电/废品处理后数据库与实物一致度，答辩交付全套工程手册"]]}},"c25":[["25MY11001","思想道德与法治",1,"S1",2.5,40,0,0,"","DOM-GEN"],["25JX11001","信息技术与人工智能",1,"S1",2.0,32,16,0,"","DOM-SW"],["25MY11002","中国近现代史纲要",2,"S2",2.5,40,0,0,"","DOM-GEN"],["25MY11003","马克思主义基本原理",3,"S3",2.5,40,0,0,"","DOM-GEN"],["25MY11004","毛泽东思想和中国特色社会主义理论体系概论",4,"S4",2.5,40,0,0,"","DOM-GEN"],["25MY11005","习近平新时代中国特色社会主义思想概论",5,"S5",3.0,48,0,0,"","DOM-GEN"],["25MY11006","国家安全教育",6,"S6",1.0,16,0,0,"","DOM-GEN"],["25MY11007","形势与政策Ⅰ",1,"S1",0.25,4,0,0,"","DOM-GEN"],["25MY11008","形势与政策Ⅱ",2,"S2",0.25,4,0,0,"","DOM-GEN"],["25MY11009","形势与政策Ⅲ",3,"S3",0.25,4,0,0,"","DOM-GEN"],["25MY11010","形势与政策Ⅳ",4,"S4",0.25,4,0,0,"","DOM-GEN"],["25MY11011","形势与政策Ⅴ",5,"S5",0.25,4,0,0,"","DOM-GEN"],["25MY11012","形势与政策Ⅵ",6,"S6",0.25,4,0,0,"","DOM-GEN"],["25MY11013","形势与政策Ⅶ",7,"S7",0.25,4,0,0,"","DOM-GEN"],["25MY11014","形势与政策Ⅷ",8,"S8",0.25,4,0,0,"","DOM-GEN"],["25TS11301","体育Ⅰ",1,"S1",2.0,32,32,0,"","DOM-GEN"],["25TS11302","体育Ⅱ",2,"S2",2.0,32,32,0,"","DOM-GEN"],["25TS11303","体育Ⅲ",3,"S3",2.0,32,32,0,"","DOM-GEN"],["25TS11304","体育Ⅳ",4,"S4",2.0,32,32,0,"","DOM-GEN"],["25TS11501","劳动教育",1,"S1",1.0,16,0,0,"","DOM-GEN"],["25TS11900","实验室安全教育",1,"S1",1.0,16,0,0,"","DOM-GEN"],["25WY11301","大学英语Ⅰ",1,"S1",4.0,64,0,0,"","DOM-GEN"],["25WY11302","大学英语Ⅱ",2,"S2",4.0,64,0,0,"","DOM-GEN"],["25XS11304","大学生心理健康",1,"S1",2.0,32,16,0,"","DOM-GEN"],["25YS11001","美育教育",3,"S3",1.0,16,8,0,"","DOM-GEN"],["25JD21104","机械制图Ⅰ",1,"S1",4.0,64,8,0,"","DOM-DRAWING"],["25JD21105","机械制图Ⅱ",2,"S2",2.0,32,8,0,"","DOM-DRAWING"],["25JY11001","职业发展与就业指导Ⅰ",2,"S2",0.5,8,4,0,"","DOM-GEN"],["25JY11002","职业发展与就业指导Ⅱ",3,"S3",0.5,8,8,0,"","DOM-GEN"],["25JY11003","职业发展与就业指导Ⅲ",6,"S6",1.0,16,8,0,"","DOM-GEN"],["25TJ21004","工程力学（A）",3,"S3",4.0,64,6,0,"","DOM-MECH"],["25TS11503","科技文献检索",6,"S6",0.5,8,0,0,"","DOM-GEN"],["25TS21101","高等数学Ⅰ",1,"S1",4.0,64,0,0,"","DOM-MATH"],["25TS21102","高等数学Ⅱ",2,"S2",4.0,64,0,0,"","DOM-MATH"],["25TS21103","线性代数（A）",2,"S2",3.0,48,0,0,"","DOM-MATH"],["25TS21105","概率论与数理统计",3,"S3",3.0,48,0,0,"","DOM-MATH"],["25TS21201","大学物理Ⅰ（A）",2,"S2",3.0,48,0,0,"","DOM-MATH"],["25TS21202","大学物理Ⅱ（A）",3,"S3",3.0,48,0,0,"","DOM-MATH"],["25TS21205","大学物理实验Ⅰ",2,"S2",1.0,16,16,0,"","DOM-MATH"],["25TS21206","大学物理实验Ⅱ",3,"S3",1.0,16,16,0,"","DOM-MATH"],["25XS11101","军事理论",1,"S1",2.0,32,16,0,"","DOM-GEN"],["COURSE-GEN-ELECTIVE","通识选修课",8,"cross",5.0,80,0,0,"","DOM-GEN"],["25DZ21800","电工电子技术实验",3,"S3",1.0,16,16,0,"","DOM-MECHATRONICS"],["25DZ21804","电工电子技术（A）",3,"S3",3.0,48,0,0,"","DOM-MECHATRONICS"],["25JD21106","计算机辅助设计（三维绘图）",4,"S4",3.0,48,48,0,"","DOM-DRAWING"],["25JD21402","工程建模与科学计算可视化基础（Python）",2,"S2",2.0,32,16,0,"","DOM-SW"],["25JD21403","微机原理及接口技术",4,"S4",3.0,48,32,0,"","DOM-MECHATRONICS"],["25JD21407","智能测试技术",5,"S5",3.0,48,8,0,"","DOM-AI"],["25JD31104","互换性与测量技术",5,"S5",2.5,40,8,0,"","DOM-MECH"],["25JD31106","工程材料与机械制造基础",5,"S5",4.0,64,6,0,"","DOM-MFG"],["25JD31114","机械设计基础",4,"S4",4.0,64,6,0,"","DOM-MECH"],["25JD31401","人工智能技术与应用",6,"S6",3.5,56,32,0,"","DOM-AI"],["25JD31402","机械控制工程",6,"S6",3.0,48,4,0,"","DOM-MECHATRONICS"],["25JD31403","机器人技术与应用（A）",5,"S5",3.5,56,32,0,"","DOM-ROBOT"],["25JD31404","先进装备系统设计与开发（ROS）",7,"S7",3.0,48,48,0,"","DOM-ROBOT"],["25JD31406","专业就业能力提升（智能制造）",7,"S7",1.0,16,8,0,"","DOM-CAPSTONE"],["25JD31407","专业导论（智能制造）",1,"S1",1.0,16,0,0,"","DOM-CAPSTONE"],["25JD31408","学术论文写作（智能制造）",7,"S7",0.5,8,0,0,"","DOM-CAPSTONE"],["25JX21800","数据结构（C）",5,"S5",2.5,40,16,0,"","DOM-SW"],["25JX31801","程序设计基础（C&C++）Ⅰ",3,"S3",3.0,48,48,0,"","DOM-SW"],["25JX31802","程序设计基础（C&C++）Ⅱ",4,"S4",3.0,48,48,0,"","DOM-SW"],["25JD31108","机械制造工艺学",6,"S6",3.0,48,4,0,"","DOM-MFG"],["25JD31110","液压与气压传动",6,"S6",2.0,32,6,0,"","DOM-MECHATRONICS"],["25JD31111","数控技术",6,"S6",3.0,48,12,0,"","DOM-MFG"],["25JD31405","专业英语（智能制造）",5,"S5",2.0,32,0,0,"SEL-PRO-S5-FOUR-ONE","DOM-CAPSTONE"],["25JD32105","特种加工技术",7,"S7",2.0,32,6,0,"SEL-PRO-S7-TWO-ONE","DOM-MFG"],["25JD32106","机械故障诊断及维护",7,"S7",2.0,32,0,0,"SEL-PRO-S7-SIX-ONE","DOM-AI"],["25JD32402","机电传动控制",5,"S5",2.0,32,0,0,"SEL-PRO-S5-FOUR-ONE","DOM-MECHATRONICS"],["25JD32403","计算机智能控制系统",6,"S6",3.0,48,0,0,"SEL-PRO-S6-THREE-ONE","DOM-MECHATRONICS"],["25JD32405","机器视觉技术",7,"S7",2.0,32,0,0,"SEL-PRO-S7-SIX-ONE","DOM-AI"],["25JD32406","智能工厂集成技术",7,"S7",2.0,32,0,0,"SEL-PRO-S7-SIX-ONE","DOM-IIOT"],["25JD32407","增材制造技术",7,"S7",2.0,32,6,0,"SEL-PRO-S7-TWO-ONE","DOM-MFG"],["25JD32408","智能制造装备",7,"S7",2.0,32,0,0,"SEL-PRO-S7-SIX-ONE","DOM-ROBOT"],["25JD32409","工业机器人技术",6,"S6",2.0,32,16,0,"SEL-PRO-S6-TWO-ONE","DOM-ROBOT"],["25JD32410","工业网络技术及应用",6,"S6",3.0,48,0,0,"SEL-PRO-S6-THREE-ONE","DOM-IIOT"],["25JD32411","PLC技术与应用",6,"S6",2.0,32,16,0,"SEL-PRO-S6-TWO-ONE","DOM-MECHATRONICS"],["25JD32414","物联网技术基础",5,"S5",2.0,32,0,0,"SEL-PRO-S5-FOUR-ONE","DOM-IIOT"],["25JD32415","专业动态课（智能制造）",5,"S5",2.0,32,0,0,"SEL-PRO-S5-FOUR-ONE","DOM-CAPSTONE"],["25JD32416","智能生产计划管理（MES/ERP）",7,"S7",2.0,32,0,0,"SEL-PRO-S7-SIX-ONE","DOM-IIOT"],["25JD32417","信息物理系统（CPS）",7,"S7",2.0,32,0,0,"SEL-PRO-S7-SIX-ONE","DOM-IIOT"],["25JD32418","机电系统建模与仿真",5,"S5",2.0,32,24,0,"SEL-PRO-S5-THREE-ONE","DOM-MECHATRONICS"],["25JX21801","计算机网络（B）",6,"S6",3.0,48,0,0,"SEL-PRO-S6-THREE-ONE","DOM-IIOT"],["25JX21804","数据库基础",5,"S5",2.0,32,24,0,"SEL-PRO-S5-THREE-ONE","DOM-SW"],["25JX31063","Linux操作系统",5,"S5",2.0,32,24,0,"SEL-PRO-S5-THREE-ONE","DOM-SW"],["25JD41101","金工实习（A）",4,"S4",2.0,32,32,2,"","DOM-MFG"],["25JD41103","机械制图工程实践",2,"S2",2.0,32,32,2,"","DOM-DRAWING"],["25JD41107","数控加工工艺与编程实践",6,"S6",2.0,32,32,2,"","DOM-MFG"],["25JD41108","机械设计基础课程设计",4,"S4",2.0,32,32,2,"","DOM-MECH"],["25JD41401","机械电子综合实践",5,"S5",2.0,32,32,2,"","DOM-MECHATRONICS"],["25JD41402","智能制造综合实践",7,"S7",2.0,32,32,2,"","DOM-CAPSTONE"],["25JD41404","智能制造编程开发综合实践",4,"S4",2.0,32,32,2,"","DOM-SW"],["25JD41407","毕业实习（智能制造）",7,"S7",2.0,32,32,4,"","DOM-CAPSTONE"],["25JD41408","毕业设计（论文）",8,"S8",10.0,160,160,16,"","DOM-CAPSTONE"],["25JD41409","认知实习（智能制造）",4,"S4",1.0,16,16,2,"","DOM-CAPSTONE"],["25MY41001","思想政治理论课社会实践Ⅰ",2,"S2",1.0,16,16,2,"","DOM-GEN"],["25MY41002","思想政治理论课社会实践Ⅱ",4,"S4",1.0,16,16,2,"","DOM-GEN"],["25TS41502","劳动教育实践",2,"S2",1.0,16,16,2,"","DOM-GEN"],["25XS41102","军事技能",1,"S1",2.0,32,32,2,"","DOM-GEN"],["25JD51401","专创融合训练（智能制造）",5,"S5",1.0,16,16,0,"","DOM-CAPSTONE"],["25XS51203","创新创业教育",4,"S4",1.0,16,0,0,"","DOM-GEN"]],"e25":[["25JD31407","25JY11001","prerequisite_of","培养方案流程图(→)"],["25XS51203","25JD51401","prerequisite_of","培养方案流程图(→)"],["25JD51401","25JY11003","prerequisite_of","培养方案流程图(→)"],["25JY11003","25JD31406","prerequisite_of","培养方案流程图(→)"],["25JD21402","25JD31401","prerequisite_of","课程大纲(后续)；课程大纲(先修)"],["25JD21402","25JX21800","prerequisite_of","课程大纲(后续)；课程大纲(先修)"],["25JD21402","25JD31403","prerequisite_of","课程大纲(后续)；课程大纲(先修)"],["25JX31801","25JD21403","prerequisite_of","课程大纲(先修)；课程大纲(后续)"],["25JD21403","25JD31402","prerequisite_of","课程大纲(后续)"],["25TS21102","25JD21407","prerequisite_of","课程大纲(先修)"],["25TS21103","25JD21407","prerequisite_of","课程大纲(先修)"],["25TS21202","25JD21407","prerequisite_of","课程大纲(先修)"],["25DZ21804","25JD21407","prerequisite_of","课程大纲(先修)"],["25JD21402","25JD21407","prerequisite_of","课程大纲(先修)"],["25JD21407","25JD31402","prerequisite_of","课程大纲(后续)"],["25JD21407","25JD31401","prerequisite_of","课程大纲(后续)"],["25JD21407","25JD31403","concurrent_support","课程大纲(后续)"],["25JD21407","25JD32408","prerequisite_of","课程大纲(后续)；课程大纲(先修)"],["25JD21407","25JD32106","prerequisite_of","课程大纲(后续)；课程大纲(先修)"],["25JD21407","25JD41408","prerequisite_of","课程大纲(后续)"],["25TS21103","25JD31401","prerequisite_of","课程大纲(先修)"],["25JX31802","25JD31401","prerequisite_of","课程大纲(先修)；课程大纲(后续)"],["25JD31401","25JD32405","prerequisite_of","课程大纲(后续)"],["25JD31401","25JD41408","prerequisite_of","课程大纲(后续)"],["25TS21101","25JD31402","prerequisite_of","课程大纲(先修)"],["25TS21102","25JD31402","prerequisite_of","课程大纲(先修)"],["25TS21103","25JD31402","prerequisite_of","课程大纲(先修)"],["25JD31402","25JD31111","concurrent_support","课程大纲(后续)"],["25TS21103","25JD31403","prerequisite_of","课程大纲(先修)"],["25TJ21004","25JD31403","prerequisite_of","课程大纲(先修)"],["25JD31114","25JD31403","prerequisite_of","课程大纲(先修)"],["25JD21403","25JD31403","prerequisite_of","课程大纲(先修)"],["25JD31403","25JD31402","prerequisite_of","课程大纲(后续)"],["25JD31403","25JD31401","prerequisite_of","课程大纲(后续)"],["25JD31403","25JD31404","prerequisite_of","课程大纲(后续)；课程大纲(先修)"],["25JD31403","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD21402","25JD31404","prerequisite_of","课程大纲(先修)"],["25JX31802","25JD31404","prerequisite_of","课程大纲(先修)"],["25JD21403","25JD31404","prerequisite_of","课程大纲(先修)"],["25JD21407","25JD31404","prerequisite_of","课程大纲(先修)"],["25JD31404","25JD32408","concurrent_support","课程大纲(后续)"],["25JD31404","25JD31406","concurrent_support","课程大纲(后续)"],["25JD31404","25JD41408","prerequisite_of","课程大纲(后续)"],["25WY11301","25JD31405","prerequisite_of","课程大纲(先修)"],["25WY11302","25JD31405","prerequisite_of","课程大纲(先修)"],["25JD31405","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD31407","25JD31403","prerequisite_of","课程大纲(后续)"],["25JD31106","25JD32105","prerequisite_of","课程大纲(先修)"],["25JD31111","25JD32105","prerequisite_of","课程大纲(先修)"],["25JD21407","25JD32105","prerequisite_of","课程大纲(先修)"],["25JD32105","25JD41407","concurrent_support","课程大纲(后续)"],["25JD32105","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD31114","25JD32106","prerequisite_of","课程大纲(先修)"],["25JD31402","25JD32106","prerequisite_of","课程大纲(先修)"],["25JD21402","25JD32106","prerequisite_of","课程大纲(先修)"],["25JD32106","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD21403","25JD32402","prerequisite_of","课程大纲(先修)"],["25JD32402","25JD32407","prerequisite_of","课程大纲(后续)"],["25JX31802","25JD32405","prerequisite_of","课程大纲(先修)"],["25JD21402","25JD32405","prerequisite_of","课程大纲(先修)"],["25JD32405","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD21105","25JD32407","prerequisite_of","课程大纲(先修)"],["25JD31106","25JD32407","prerequisite_of","课程大纲(先修)"],["25JD21106","25JD32407","prerequisite_of","课程大纲(先修)"],["25JD32407","25JD41407","concurrent_support","课程大纲(后续)"],["25JD32407","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD31111","25JD32408","prerequisite_of","课程大纲(先修)"],["25JD31401","25JD32408","prerequisite_of","课程大纲(先修)"],["25JD31402","25JD32408","prerequisite_of","课程大纲(先修)"],["25JD32408","25JD41407","concurrent_support","课程大纲(后续)；实践环节衔接"],["25JD32408","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD31403","25JD32409","prerequisite_of","课程大纲(先修)"],["25JD21407","25JD32409","prerequisite_of","课程大纲(先修)"],["25JD32409","25JD31404","prerequisite_of","课程大纲(后续)"],["25JD32409","25JD32406","prerequisite_of","课程大纲(后续)"],["25JD32409","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD32411","25JD32410","concurrent_support","课程大纲(先修)"],["25JD21403","25JD32410","prerequisite_of","课程大纲(先修)"],["25JD32410","25JD31404","prerequisite_of","课程大纲(后续)"],["25JD32410","25JD32416","prerequisite_of","课程大纲(后续)"],["25JD32410","25JD41408","prerequisite_of","课程大纲(后续)"],["25DZ21804","25JD32411","prerequisite_of","课程大纲(先修)"],["25DZ21800","25JD32411","prerequisite_of","课程大纲(先修)"],["25JD21403","25JD32411","prerequisite_of","课程大纲(先修)"],["25JD32411","25JD31404","prerequisite_of","课程大纲(后续)"],["25JD32411","25JD32408","prerequisite_of","课程大纲(后续)"],["25JD32411","25JD41408","prerequisite_of","课程大纲(后续)"],["25DZ21804","25JD32414","prerequisite_of","课程大纲(先修)"],["25JX31802","25JD32414","prerequisite_of","课程大纲(先修)"],["25JD21402","25JD32414","prerequisite_of","课程大纲(先修)"],["25JD21403","25JD32414","prerequisite_of","课程大纲(先修)"],["25JD32414","25JD32410","prerequisite_of","课程大纲(后续)"],["25JD32414","25JD32408","prerequisite_of","课程大纲(后续)"],["25JD32414","25JD32416","prerequisite_of","课程大纲(后续)"],["25JD32414","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD31407","25JD32416","prerequisite_of","课程大纲(先修)"],["25JD31106","25JD32416","prerequisite_of","课程大纲(先修)"],["25JX21804","25JD32416","prerequisite_of","课程大纲(先修)；课程大纲(后续)"],["25JD32416","25JD41402","concurrent_support","课程大纲(后续)；实践环节衔接"],["25JD32416","25JD41407","concurrent_support","课程大纲(后续)"],["25JD32416","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD21402","25JD32417","prerequisite_of","课程大纲(先修)"],["25JD21403","25JD32417","prerequisite_of","课程大纲(先修)"],["25JD31402","25JD32417","prerequisite_of","课程大纲(先修)"],["25JD32417","25JD41402","concurrent_support","课程大纲(后续)；实践环节衔接"],["25JD32417","25JD41408","prerequisite_of","课程大纲(后续)"],["25TS21102","25JD32418","prerequisite_of","课程大纲(先修)"],["25TS21103","25JD32418","prerequisite_of","课程大纲(先修)"],["25TS21202","25JD32418","prerequisite_of","课程大纲(先修)"],["25TJ21004","25JD32418","prerequisite_of","课程大纲(先修)"],["25DZ21804","25JD32418","prerequisite_of","课程大纲(先修)"],["25JD21402","25JD32418","prerequisite_of","课程大纲(先修)"],["25JD32418","25JD41401","concurrent_support","课程大纲(后续)；实践环节衔接"],["25JD32418","25JD32408","prerequisite_of","课程大纲(后续)"],["25JD32418","25JD41408","prerequisite_of","课程大纲(后续)"],["25JX31801","25JX21800","prerequisite_of","课程大纲(先修)；课程大纲(后续)"],["25JX31802","25JX21800","prerequisite_of","课程大纲(先修)；课程大纲(后续)"],["25JX21800","25JD31401","prerequisite_of","课程大纲(后续)"],["25JX21800","25JD31404","prerequisite_of","课程大纲(后续)"],["25JX21800","25JD41408","prerequisite_of","课程大纲(后续)"],["25JX21800","25JX21801","prerequisite_of","课程大纲(先修)"],["25JX31802","25JX21801","prerequisite_of","课程大纲(先修)"],["25JD21402","25JX21801","prerequisite_of","课程大纲(先修)"],["25JX21801","25JD31404","prerequisite_of","课程大纲(后续)"],["25JX21801","25JD32416","prerequisite_of","课程大纲(后续)"],["25JX21801","25JD41408","prerequisite_of","课程大纲(后续)"],["25JD21402","25JX21804","prerequisite_of","课程大纲(先修)"],["25JX21800","25JX21804","concurrent_support","课程大纲(先修)"],["25JX31802","25JX21804","prerequisite_of","课程大纲(先修)"],["25JX21804","25JD31401","prerequisite_of","课程大纲(后续)"],["25JX21804","25JD31404","prerequisite_of","课程大纲(后续)"],["25JX21804","25JD41408","prerequisite_of","课程大纲(后续)"],["25JX31801","25JX31802","prerequisite_of","课程大纲(后续)；课程大纲(先修)"],["25JX31802","25JD21403","concurrent_support","课程大纲(后续)"],["25JD21104","25JD41103","prerequisite_of","实践环节衔接"],["25JD21105","25JD41103","concurrent_support","实践环节衔接"],["25JD21104","25JD41101","prerequisite_of","实践环节衔接"],["25JD21105","25JD41101","prerequisite_of","实践环节衔接"],["25JD31114","25JD41108","concurrent_support","实践环节衔接"],["25TJ21004","25JD41108","prerequisite_of","实践环节衔接"],["25JD21106","25JD41108","concurrent_support","实践环节衔接"],["25JX31801","25JD41404","prerequisite_of","实践环节衔接"],["25JX31802","25JD41404","concurrent_support","实践环节衔接"],["25JD21402","25JD41404","prerequisite_of","实践环节衔接"],["25JD31407","25JD41409","prerequisite_of","实践环节衔接"],["25JD21403","25JD41401","prerequisite_of","实践环节衔接"],["25DZ21804","25JD41401","prerequisite_of","实践环节衔接"],["25JD32402","25JD41401","concurrent_support","实践环节衔接"],["25JD31111","25JD41107","concurrent_support","实践环节衔接"],["25JD31108","25JD41107","concurrent_support","实践环节衔接"],["25JD31106","25JD41107","prerequisite_of","实践环节衔接"],["25JD31403","25JD41402","prerequisite_of","实践环节衔接"],["25JD31404","25JD41402","concurrent_support","实践环节衔接"],["25JD32406","25JD41402","concurrent_support","实践环节衔接"],["25JD32411","25JD41402","prerequisite_of","实践环节衔接"],["25JD31404","25JD41407","concurrent_support","实践环节衔接"],["25JD32406","25JD41407","concurrent_support","实践环节衔接"],["25JD41402","25JD41408","prerequisite_of","实践环节衔接"],["25JD41407","25JD41408","prerequisite_of","实践环节衔接"],["25JD31408","25JD41408","prerequisite_of","实践环节衔接"],["25JD31405","25JD32415","pool_conflict","同池互斥(第五学期专业选修四选一)"],["25JD32411","25JD32409","pool_conflict","同池互斥(第六学期专业选修二选一)"],["25JX21801","25JD32410","pool_conflict","同池互斥(第六学期专业选修三选一)"],["25JD31402","25JD31403","backward_prereq","先修倒挂: S6机械控制工程→S5机器人(后续栏)"]],"c25_mod_map":{"25MY11001":"MOD-BASE-GEN","25JX11001":"MOD-SW-DATA","25MY11002":"MOD-BASE-GEN","25MY11003":"MOD-BASE-GEN","25MY11004":"MOD-BASE-GEN","25MY11005":"MOD-BASE-GEN","25MY11006":"MOD-BASE-GEN","25MY11007":"MOD-BASE-GEN","25MY11008":"MOD-BASE-GEN","25MY11009":"MOD-BASE-GEN","25MY11010":"MOD-BASE-GEN","25MY11011":"MOD-BASE-GEN","25MY11012":"MOD-BASE-GEN","25MY11013":"MOD-BASE-GEN","25MY11014":"MOD-BASE-GEN","25TS11301":"MOD-BASE-GEN","25TS11302":"MOD-BASE-GEN","25TS11303":"MOD-BASE-GEN","25TS11304":"MOD-BASE-GEN","25TS11501":"MOD-BASE-GEN","25TS11900":"MOD-BASE-GEN","25WY11301":"MOD-BASE-GEN","25WY11302":"MOD-BASE-GEN","25XS11304":"MOD-BASE-GEN","25YS11001":"MOD-BASE-GEN","25JD21104":"MOD-MECH-TWIN","25JD21105":"MOD-MECH-TWIN","25JY11001":"MOD-BASE-GEN","25JY11002":"MOD-BASE-GEN","25JY11003":"MOD-BASE-GEN","25TJ21004":"MOD-MECH-TWIN","25TS11503":"MOD-BASE-GEN","25TS21101":"MOD-BASE-MATH","25TS21102":"MOD-BASE-MATH","25TS21103":"MOD-BASE-MATH","25TS21105":"MOD-BASE-MATH","25TS21201":"MOD-BASE-MATH","25TS21202":"MOD-BASE-MATH","25TS21205":"MOD-BASE-MATH","25TS21206":"MOD-BASE-MATH","25XS11101":"MOD-BASE-GEN","COURSE-GEN-ELECTIVE":"MOD-BASE-GEN","25DZ21800":"MOD-ELEC-PLC","25DZ21804":"MOD-ELEC-PLC","25JD21106":"MOD-MECH-TWIN","25JD21402":"MOD-SW-DATA","25JD21403":"MOD-ESP32","25JD21407":"MOD-ESP32","25JD31104":"MOD-MECH-TWIN","25JD31106":"MOD-MECH-TWIN","25JD31114":"MOD-MECH-TWIN","25JD31401":"MOD-EQUIP","25JD31402":"MOD-ELEC-PLC","25JD31403":"MOD-EQUIP","25JD31404":"MOD-EQUIP","25JD31406":"MOD-NET-INTEG","25JD31407":"MOD-NET-INTEG","25JD31408":"MOD-NET-INTEG","25JX21800":"MOD-SW-DATA","25JX31801":"MOD-SW-DATA","25JX31802":"MOD-SW-DATA","25JD31108":"MOD-MECH-TWIN","25JD31110":"MOD-ELEC-PLC","25JD31111":"MOD-EQUIP","25JD31405":"MOD-NET-INTEG","25JD32105":"MOD-EQUIP","25JD32106":"MOD-NET-INTEG","25JD32402":"MOD-ELEC-PLC","25JD32403":"MOD-ELEC-PLC","25JD32405":"MOD-EQUIP","25JD32406":"MOD-NET-INTEG","25JD32407":"MOD-EQUIP","25JD32408":"MOD-EQUIP","25JD32409":"MOD-EQUIP","25JD32410":"MOD-NET-INTEG","25JD32411":"MOD-ELEC-PLC","25JD32414":"MOD-NET-INTEG","25JD32415":"MOD-NET-INTEG","25JD32416":"MOD-NET-INTEG","25JD32417":"MOD-NET-INTEG","25JD32418":"MOD-ELEC-PLC","25JX21801":"MOD-NET-INTEG","25JX21804":"MOD-SW-DATA","25JX31063":"MOD-SW-DATA","25JD41101":"MOD-MECH-TWIN","25JD41103":"MOD-MECH-TWIN","25JD41107":"MOD-EQUIP","25JD41108":"MOD-MECH-TWIN","25JD41401":"MOD-ESP32","25JD41402":"MOD-NET-INTEG","25JD41404":"MOD-SW-DATA","25JD41407":"MOD-NET-INTEG","25JD41408":"MOD-NET-INTEG","25JD41409":"MOD-NET-INTEG","25MY41001":"MOD-BASE-GEN","25MY41002":"MOD-BASE-GEN","25TS41502":"MOD-BASE-GEN","25XS41102":"MOD-BASE-GEN","25JD51401":"MOD-NET-INTEG","25XS51203":"MOD-BASE-GEN"}} ;
+
+  // --- Data Normalization ---
+  const C27_BASE = RAW.c27.map(a => ({
+    id: a[0], title: a[1], origSem: a[2], sb: a[3], cr: a[4], tot_h: a[5], prac_h: a[6],
+    wk: a[7], pool: a[8], dom: a[9], mod: a[10], ctype: a[11], f25: a[12],
+    note: a[13] || "保留通识/数理底座课程"
+  }));
+  const C25 = RAW.c25.map(a => ({
+    id: a[0], title: a[1], sem: a[2], sb: a[3], cr: a[4], tot_h: a[5], prac_h: a[6],
+    wk: a[7], pool: a[8], dom: a[9],
+    mod: a[9] === "DOM-GEN" ? "MOD-BASE-GEN" : (a[9] === "DOM-MATH" ? "MOD-BASE-MATH" : map25ToMod(a[0], a[9]))
+  }));
+  const _F25_TO_MOD = {};
+  for (const _c of C27_BASE) {
+    for (const _oid of (_c.f25 || [])) {
+      if (!_F25_TO_MOD[_oid] && _c.mod !== "MOD-BASE-GEN" && _c.mod !== "MOD-BASE-MATH") _F25_TO_MOD[_oid] = _c.mod;
+    }
+  }
+  function map25ToMod(id, dom) {
+    if (RAW.c25_mod_map && RAW.c25_mod_map[id]) return RAW.c25_mod_map[id];
+    if (_F25_TO_MOD[id]) return _F25_TO_MOD[id];
+    if (dom === "DOM-GEN") return "MOD-BASE-GEN";
+    if (dom === "DOM-MATH") return "MOD-BASE-MATH";
+    return (RAW.modules[0] && RAW.modules[0].id) || "MOD-BASE-GEN";
+  }
+
+  const E27 = RAW.e27.map(a => ({ s: a[0], t: a[1], r: a[2], m: a[3] }));
+  const E25 = RAW.e25.map(a => ({ s: a[0], t: a[1], r: a[2], m: a[3] }));
+  const DOM_MAP = Object.fromEntries(RAW.domains.map(d => [d.id, d]));
+  const MOD_LIST = [
+    ...RAW.modules,
+    { id: "MOD-BASE-MATH", o: 7, t: "数理基础底座", s: "微积分/线代/概率/大物", g: "工程建模与控制理论的公共数学与物理基础", c: "数学工具与计算物理", in: [], out: [] },
+    { id: "MOD-BASE-GEN", o: 8, t: "公共通识与素质", s: "思政/英语/体育/跨学期", g: "思政、体美劳、外语与双创通识教育", c: "通识素质平台", in: [], out: [] }
+  ];
+  const MOD_MAP = Object.fromEntries(MOD_LIST.map(m => [m.id, m]));
+  const CHANGE_LABEL = {
+    promoted: "升格必修",
+    split: "电数分设",
+    merged: "合并聚焦",
+    moved: "跨期调整",
+    upgraded: "内容重构",
+    demoted_elective: "降为选修",
+    kept: "稳态保留"
+  };
+
+  // --- App State ---
+  const state = {
+    tab: "dag",
+    ver: "2027", // "2027" | "2025" | "diff"
+    laneMode: "module", // "module" | "domain"
+    edgeMode: "smart", // "smart" | "all" | "cross"
+    showGen: false,
+    simSem: Object.fromEntries(C27_BASE.map(c => [c.id, c.origSem])),
+    picks27: Object.fromEntries(RAW.pools_2027.map(p => [p.id, p.default_pick])),
+    picks25: Object.fromEntries(RAW.pools_2025.map(p => [p.id, p.default_pick])),
+    selectedId: (RAW.meta && RAW.meta.default_selected_target) || (C27_BASE.find(c => c.dom !== "DOM-GEN" && c.dom !== "DOM-MATH") || C27_BASE[0] || {}).id || "",
+    activeMod: (RAW.modules && RAW.modules[0] && RAW.modules[0].id) || "",
+    cmpFilter: "changed",
+    activeSyl: (RAW.meta && RAW.meta.default_active_syl) || Object.keys(RAW.syl || {})[0] || ""
+  };
+
+  // Helper getters
+  function getCurCourses() {
+    if (state.ver === "2025") return C25;
+    return C27_BASE.map(c => ({
+      ...c,
+      sem: state.simSem[c.id],
+      sb: c.sb === "cross" ? "cross" : ("S" + state.simSem[c.id])
+    }));
+  }
+  function getCurPicks() {
+    return state.ver === "2025" ? new Set(Object.values(state.picks25)) : new Set(Object.values(state.picks27));
+  }
+  function getCurEdgesRaw() {
+    return state.ver === "2025" ? E25 : E27;
+  }
+
+  function analyzeTopology() {
+    const courses = getCurCourses();
+    const cmap = Object.fromEntries(courses.map(c => [c.id, c]));
+    const picks = getCurPicks();
+    const rawEdges = getCurEdgesRaw();
+    const backward = [], sameSemPre = [], poolConf = [], cleanEdges = [];
+
+    for (const e of rawEdges) {
+      const sc = cmap[e.s], tc = cmap[e.t];
+      if (!sc || !tc) continue;
+      if (state.ver !== "2025") {
+        // Live dynamic check against current dragged semesters!
+        if (sc.pool && sc.pool === tc.pool) {
+          poolConf.push({ ...e, sc, tc });
+        } else if (e.r === "prerequisite_of") {
+          if (sc.sem > tc.sem) backward.push({ ...e, sc, tc });
+          else if (sc.sem === tc.sem) sameSemPre.push({ ...e, sc, tc });
+          else cleanEdges.push({ ...e, sc, tc });
+        } else {
+          if (sc.sem > tc.sem) backward.push({ ...e, sc, tc });
+          else cleanEdges.push({ ...e, sc, tc });
+        }
+      } else {
+        if (e.r === "backward_prereq") backward.push({ ...e, sc, tc });
+        else if (e.r === "pool_conflict") poolConf.push({ ...e, sc, tc });
+        else if (e.r === "concurrent_support") {
+          if (e.m.indexOf("课程大纲") >= 0) sameSemPre.push({ ...e, sc, tc });
+          cleanEdges.push({ ...e, sc, tc });
+        } else {
+          cleanEdges.push({ ...e, sc, tc });
+        }
+      }
+    }
+
+    // Per semester stats (real selected path)
+    const semStats = {};
+    for (let s = 1; s <= 8; s++) semStats["S" + s] = { cr: 0, h: 0, pr: 0, wk: 0, cnt: 0 };
+    semStats["cross"] = { cr: 0, h: 0, pr: 0, wk: 0, cnt: 0 };
+    let totCr = 0, totH = 0, totPr = 0, selCnt = 0;
+    for (const c of courses) {
+      if (c.pool && !picks.has(c.id)) continue;
+      selCnt++;
+      totCr += c.cr;
+      totH += c.tot_h;
+      totPr += c.prac_h;
+      const bucket = c.sb === "cross" ? "cross" : ("S" + c.sem);
+      const st = semStats[bucket];
+      if (st) {
+        st.cr += c.cr; st.h += c.tot_h; st.pr += c.prac_h; st.wk += c.wk; st.cnt++;
+      }
+    }
+    return { courses, cmap, picks, backward, sameSemPre, poolConf, cleanEdges, semStats, totCr, totH, totPr, selCnt };
+  }
+
+  function modColor(idx) {
+    const vars = ["var(--chart-1)","var(--chart-2)","var(--chart-3)","var(--chart-4)","var(--chart-5)","var(--chart-6)"];
+    return vars[((idx - 1) % vars.length + vars.length) % vars.length];
+  }
+
+  function ctypeBadge(ctype) {
+    const map = {
+      promoted: { txt: "升格必修", col: "var(--chart-2)" },
+      split: { txt: "电数分设", col: "var(--chart-1)" },
+      merged: { txt: "合并聚焦", col: "var(--chart-5)" },
+      moved: { txt: "跨期调整", col: "var(--chart-3)" },
+      upgraded: { txt: "内容重构", col: "var(--primary)" },
+      demoted_elective: { txt: "降为选修", col: "var(--warning)" },
+      kept: { txt: "保留", col: "var(--muted-foreground)" }
+    };
+    return map[ctype] || map.kept;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  // --- Render Health KPI Bar ---
+  function renderHealth() {
+    const topo = analyzeTopology();
+    const pillsEl = document.getElementById("health-pills");
+    const pracPct = (topo.totPr / Math.max(1, topo.totH) * 100).toFixed(1);
+    const hasBack = topo.backward.length > 0;
+    const hasSame = topo.sameSemPre.length > 0;
+    const hasPool = topo.poolConf.length > 0;
+
+    let movedCount = 0;
+    if (state.ver !== "2025") {
+      for (const c of C27_BASE) if (state.simSem[c.id] !== c.origSem) movedCount++;
+    }
+
+    const mkPill = (label, val, toneVar, title) =>
+      `<span title="${esc(title||'')}" class="inline-flex items-center gap-1.5 px-2 py-1 rounded border font-medium" style="border-color:${toneVar};background:color-mix(in srgb,${toneVar} 12%,var(--card))">
+        <span class="text-[var(--muted-foreground)]">${esc(label)}</span>
+        <span class="font-bold tabular-nums" style="color:${toneVar}">${esc(val)}</span>
+      </span>`;
+
+    pillsEl.innerHTML = [
+      mkPill("版本", state.ver === "2025" ? ((RAW.meta && RAW.meta.baseline) || "原版") : ((RAW.meta && RAW.meta.target_short) || "新版模拟"), "var(--primary)", "当前拓扑版本"),
+      mkPill("实修总学分", `${topo.totCr}+5`, Math.abs(topo.totCr - 185) < 0.01 ? "var(--success)" : "var(--warning)", "课内实修 + 5第二课堂"),
+      mkPill("实践占比", `${topo.totPr}h (${pracPct}%)`, "var(--chart-2)", "总实践/实验/上机学时"),
+      mkPill("先修倒挂", `${topo.backward.length} 处`, hasBack ? "var(--error)" : "var(--success)", "sem(先修) > sem(后续)"),
+      mkPill("同学期强挤压", `${topo.sameSemPre.length} 处`, hasSame ? "var(--warning)" : "var(--success)", "先修课与后续课在同一学期"),
+      mkPill("同池互斥冲突", `${topo.poolConf.length} 处`, hasPool ? "var(--error)" : "var(--success)", "互斥选修池内部互相引用"),
+      movedCount > 0 ? mkPill("沙盒拖拽改动", `${movedCount} 门`, "var(--chart-3)", "相对初始新版方案的手动拖动") : ""
+    ].join("");
+  }
+
+  // --- Render Tabs & Nav State ---
+  function syncNavChrome() {
+    document.querySelectorAll(".nav-tab").forEach(btn => {
+      const on = btn.dataset.tab === state.tab;
+      btn.style.background = on ? "var(--primary)" : "transparent";
+      btn.style.color = on ? "var(--primary-foreground)" : "var(--foreground)";
+    });
+    ["dag","modules","compare","syllabi"].forEach(t => {
+      document.getElementById("view-" + t).classList.toggle("hidden", state.tab !== t);
+    });
+    document.querySelectorAll(".ver-btn").forEach(btn => {
+      const on = btn.dataset.ver === state.ver;
+      btn.style.borderColor = on ? "var(--primary)" : "var(--border)";
+      btn.style.background = on ? "color-mix(in srgb,var(--primary) 15%,var(--card))" : "transparent";
+      btn.style.color = on ? "var(--primary)" : "var(--foreground)";
+    });
+  }
+
+  // --- TAB 1: OVERALL 2D SWIMLANE DAG ---
+  function renderPoolBar(topo) {
+    const bar = document.getElementById("pool-bar");
+    const pools = state.ver === "2025" ? RAW.pools_2025 : RAW.pools_2027;
+    const cmap = Object.fromEntries(topo.courses.map(c => [c.id, c]));
+    const byPool = {};
+    for (const c of topo.courses) if (c.pool) (byPool[c.pool] = byPool[c.pool] || []).push(c);
+
+    bar.innerHTML = `<div class="flex flex-wrap items-center gap-2"><span class="font-semibold text-[var(--muted-foreground)]">${state.ver === "2025" ? "2025 六大选修池（单选推演，留意 S7 六选一）：" : "2027 四大洁净选修池（每池仅 2.0 学分，单选互斥不卡先修）："}</span></div>` +
+      `<div class="grid grid-cols-1 lg:grid-cols-2 gap-1.5">` +
+      pools.map(p => {
+        const opts = byPool[p.id] || [];
+        const picked = state.ver === "2025" ? state.picks25[p.id] : state.picks27[p.id];
+        return `<div class="rounded border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 flex flex-wrap items-center gap-1.5">
+          <span class="font-semibold text-[var(--foreground)] mr-1">${esc(p.title)}</span>` +
+          opts.map(opt => {
+            const on = opt.id === picked;
+            return `<button data-pick-pool="${esc(p.id)}" data-pick-id="${esc(opt.id)}" class="px-2 py-0.5 rounded border text-xs transition-all ${on ? "pool-picked font-semibold" : "pool-unpicked border-[var(--border)] text-[var(--muted-foreground)] hover:opacity-90"}">${on ? "✓ " : "○ "}${esc(opt.title.split("（")[0])}</button>`;
+          }).join("") +
+        `</div>`;
+      }).join("") + `</div>`;
+
+    bar.querySelectorAll("[data-pick-pool]").forEach(btn => {
+      btn.onclick = () => {
+        const pid = btn.dataset.pickPool, cid = btn.dataset.pickId;
+        if (state.ver === "2025") state.picks25[pid] = cid;
+        else state.picks27[pid] = cid;
+        state.selectedId = cid;
+      
+  function syncMetaLabels() {
+    const m = RAW.meta || {};
+    const baseName = m.baseline || "原版";
+    const tgtShort = m.target_short || "新版模拟";
+    document.title = `${m.major || "培养方案"} · ${tgtShort}与多维 DAG 沙盒工作台`;
+    const h1 = document.getElementById("hdr-title");
+    if (h1) h1.textContent = `${m.major || "培养方案"} · ${m.target || tgtShort}重排与 DAG 沙盒`;
+    const hb = document.getElementById("hdr-badge");
+    if (hb && m.badge) hb.textContent = m.badge;
+    const hs = document.getElementById("hdr-sub");
+    if (hs && m.subtitle) hs.textContent = m.subtitle;
+    const back = document.getElementById("portal-back-link");
+    if (back && m.backUrl) {
+      back.href = m.backUrl;
+      if (m.backLabel) back.textContent = m.backLabel;
+      back.classList.remove("hidden");
+    }
+    const vb27 = document.getElementById("ver-btn-target");
+    if (vb27) vb27.textContent = `${tgtShort}（拖拽排课）`;
+    const vb25 = document.getElementById("ver-btn-base");
+    if (vb25) vb25.textContent = `${baseName}对照（看卡点）`;
+    const vbDiff = document.getElementById("ver-btn-diff");
+    if (vbDiff) vbDiff.textContent = `${baseName}→${tgtShort} 变革 Diff`;
+    const olm = document.getElementById("opt-lane-mod");
+    if (olm) olm.textContent = `泳道：按 ${RAW.modules.length} 大能力模块`;
+    const old = document.getElementById("opt-lane-dom");
+    if (old) old.textContent = `泳道：按 ${RAW.domains.length} 个学科内容域`;
+    const tc = document.getElementById("tab-btn-compare");
+    if (tc) tc.textContent = `3. ${baseName} vs ${tgtShort} 对比审计与变革矩阵`;
+    const ts = document.getElementById("tab-btn-syllabi");
+    if (ts) ts.textContent = `4. ${m.tab4_title || `${Object.keys(RAW.syl || {}).length} 门核心重构大纲`}`;
+    const cc = document.getElementById("cmp-cr-title");
+    if (cc) cc.textContent = `S1–S8 学分负荷对比（${baseName} vs ${tgtShort}）`;
+    const cl = document.getElementById("cmp-list-title");
+    if (cl) cl.textContent = `${baseName} → ${tgtShort} 课程演变清单与重排理由`;
+    const pt = document.getElementById("pbl-chain-title");
+    if (pt && m.pbl_title) pt.textContent = m.pbl_title;
+    const st = document.getElementById("syl-list-title");
+    if (st) st.textContent = `${Object.keys(RAW.syl || {}).length} 门核心重构模拟大纲目录`;
+  }
+
+  const savedTheme = localStorage.getItem("twl-dag-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeBtn.textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+  };
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncThemeBtn();
+      window.dispatchEvent(new Event("themechange"));
+    };
+  }
+  syncMetaLabels();
+
+  renderAll();
+      };
+    });
+  }
+
+  function renderConflictBanner(topo) {
+    const el = document.getElementById("conflict-banner");
+    const items = [];
+    topo.backward.forEach(x => items.push(`<div><strong>[先修倒挂]</strong> S${x.sc.sem} ${esc(x.sc.title)} → S${x.tc.sem} ${esc(x.tc.title)}（${esc(x.m)}）</div>`));
+    topo.poolConf.forEach(x => items.push(`<div><strong>[同池互斥冲突]</strong> ${esc(x.sc.title)} 互斥 ${esc(x.tc.title)}（${esc(x.m)}）</div>`));
+    topo.sameSemPre.forEach(x => items.push(`<div class="text-[var(--foreground)]"><strong style="color:var(--warning)">[同学期先修挤压]</strong> S${x.sc.sem} ${esc(x.sc.title)} 与 ${esc(x.tc.title)} 同在 S${x.sc.sem}</div>`));
+    if (!items.length) {
+      el.classList.add("hidden");
+      el.innerHTML = "";
+    } else {
+      el.classList.remove("hidden");
+      el.innerHTML = `<div class="font-bold mb-1" style="color:var(--error)">检测到 ${topo.backward.length} 处倒挂 / ${topo.poolConf.length} 处同池冲突 / ${topo.sameSemPre.length} 处同学期挤压：</div><div class="space-y-0.5 max-h-24 overflow-y-auto">${items.slice(0, 8).join("")}${items.length > 8 ? `<div>...其余 ${items.length - 8} 项</div>` : ""}</div>`;
+    }
+  }
+
+  function getBFS(focusId, edges) {
+    const up = new Set(), down = new Set();
+    if (!focusId) return { up, down };
+    const preMap = {}, postMap = {};
+    for (const e of edges) {
+      (postMap[e.s] = postMap[e.s] || []).push(e.t);
+      (preMap[e.t] = preMap[e.t] || []).push(e.s);
+    }
+    let q = [focusId];
+    while (q.length) {
+      const cur = q.shift();
+      for (const p of (preMap[cur] || [])) if (!up.has(p) && p !== focusId) { up.add(p); q.push(p); }
+    }
+    q = [focusId];
+    while (q.length) {
+      const cur = q.shift();
+      for (const n of (postMap[cur] || [])) if (!down.has(n) && n !== focusId) { down.add(n); q.push(n); }
+    }
+    return { up, down };
+  }
+
+  function renderDagGrid() {
+    const topo = analyzeTopology();
+    renderPoolBar(topo);
+    renderConflictBanner(topo);
+
+    const visibleCourses = topo.courses.filter(c => state.showGen || (c.dom !== "DOM-GEN" && c.dom !== "DOM-MATH"));
+    const rows = state.laneMode === "module"
+      ? MOD_LIST.filter(m => state.showGen || (m.id !== "MOD-BASE-GEN" && m.id !== "MOD-BASE-MATH"))
+      : RAW.domains.filter(d => state.showGen || (d.id !== "DOM-GEN" && d.id !== "DOM-MATH")).map(d => ({ id: d.id, t: d.title, s: d.short, o: d.cidx }));
+
+    // Determine active edges for SVG & focus highlighting
+    const allRelEdges = [...topo.cleanEdges, ...topo.backward, ...topo.sameSemPre, ...topo.poolConf];
+    const focus = topo.cmap[state.selectedId] ? state.selectedId : null;
+    const { up, down } = getBFS(focus, allRelEdges);
+    const conflictIds = new Set();
+    topo.backward.forEach(x => { conflictIds.add(x.s); conflictIds.add(x.t); });
+    topo.poolConf.forEach(x => { conflictIds.add(x.s); conflictIds.add(x.t); });
+
+    const sameSemIds = new Set();
+    topo.sameSemPre.forEach(x => { sameSemIds.add(x.s); sameSemIds.add(x.t); });
+
+    const gridEl = document.getElementById("dag-grid");
+    const canDrag = state.ver !== "2025";
+
+    // Column Headers (S1..S8) with live credit & practice week loads
+    let html = `<div class="grid gap-1.5 mb-2" style="grid-template-columns: 156px repeat(8, minmax(112px, 1fr));">
+      <div class="rounded border border-[var(--border)] bg-[var(--background)] p-2 flex flex-col justify-center">
+        <div class="text-xs font-bold">${state.laneMode === "module" ? "能力模块 \\ 学期" : "内容域 \\ 学期"}</div>
+        <div class="text-xs text-[var(--muted-foreground)]">${canDrag ? "支持跨列拖拽改期" : "2025 只读对照"}</div>
+      </div>`;
+
+    for (let s = 1; s <= 8; s++) {
+      const st = topo.semStats["S" + s];
+      const crWarn = st.cr > 28.0;
+      const wkWarn = (s <= 6 && (st.wk > 6 || st.wk === 0));
+      html += `<div class="rounded border border-[var(--border)] bg-[var(--background)] p-2 text-center">
+        <div class="text-xs font-bold">S${s} · 大${Math.ceil(s/2)}${s%2===1?"上":"下"}</div>
+        <div class="text-xs mt-0.5 tabular-nums font-semibold" style="color:${crWarn ? "var(--error)" : "var(--foreground)"}">${st.cr} 学分</div>
+        <div class="text-xs tabular-nums" style="color:${wkWarn ? "var(--error)" : "var(--muted-foreground)"}">集中实践 ${st.wk}w</div>
+      </div>`;
+    }
+    html += `</div>`;
+
+    // Swimlane rows
+    html += `<div class="space-y-1.5">`;
+    for (const row of rows) {
+      const rowColor = modColor(row.o || 1);
+      html += `<div class="grid gap-1.5 items-stretch" style="grid-template-columns: 156px repeat(8, minmax(112px, 1fr));">`;
+      html += `<div class="rounded border border-[var(--border)] p-2 flex flex-col justify-between" style="border-left:4px solid ${rowColor};background:color-mix(in srgb,${rowColor} 7%,var(--card))">
+        <div>
+          <div class="text-xs font-bold leading-snug">${esc(row.t)}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(row.s)}</div>
+        </div>
+        ${state.laneMode === "module" && row.o <= 6 ? `<button data-open-mod="${esc(row.id)}" class="mt-2 text-left text-xs font-medium underline" style="color:var(--link)">打开模块子DAG →</button>` : ""}
+      </div>`;
+
+      for (let s = 1; s <= 8; s++) {
+        const cellCourses = visibleCourses.filter(c => {
+          const rKey = state.laneMode === "module" ? c.mod : c.dom;
+          return rKey === row.id && c.sem === s;
+        });
+        html += `<div data-drop-sem="${s}" class="drop-cell min-h-[76px] rounded border border-[var(--border)] bg-[var(--background)] p-1.5 space-y-1.5">`;
+        for (const c of cellCourses) {
+          const isPicked = !c.pool || topo.picks.has(c.id);
+          const isFocus = focus === c.id;
+          const isUp = up.has(c.id);
+          const isDown = down.has(c.id);
+          const isDim = focus && !isFocus && !isUp && !isDown && !conflictIds.has(c.id);
+          const isErr = conflictIds.has(c.id);
+          const isWarn = !isErr && sameSemIds.has(c.id);
+          const isMovedManually = state.ver !== "2025" && c.sem !== c.origSem;
+
+          let cls = "dag-card relative rounded border border-[var(--border)] bg-[var(--card)] p-1.5 cursor-pointer select-none";
+          if (!isPicked) cls += " pool-unpicked";
+          if (isFocus) cls += " node-focus";
+          else if (isErr) cls += " node-err";
+          else if (isWarn) cls += " node-warn";
+          else if (isUp) cls += " node-up";
+          else if (isDown) cls += " node-down";
+          else if (isDim) cls += " node-dim";
+
+          let diffStyle = "";
+          if (state.ver === "diff" && c.ctype !== "kept") {
+            const cb = ctypeBadge(c.ctype);
+            diffStyle = `border-left:3px solid ${cb.col};`;
+          }
+
+          let badgeHtml = "";
+          if (state.ver !== "2025" && (state.ver === "diff" || c.ctype !== "kept")) {
+            const cb = ctypeBadge(c.ctype);
+            badgeHtml = `<span class="text-xs px-1 rounded font-medium" style="background:color-mix(in srgb,${cb.col} 16%,transparent);color:${cb.col}">${cb.txt}</span>`;
+          } else if (c.pool) {
+            badgeHtml = `<span class="text-xs px-1 rounded border border-[var(--border)] text-[var(--muted-foreground)]">${isPicked ? "已选" : "备选"}</span>`;
+          }
+
+          html += `<div id="dag-node-${esc(c.id)}" data-node-id="${esc(c.id)}" ${canDrag && c.sb !== "cross" ? 'draggable="true"' : ""} class="${cls}" style="${diffStyle}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-mono text-[var(--muted-foreground)] truncate">${esc(c.id)}</span>
+              ${badgeHtml}
+            </div>
+            <div class="text-xs font-semibold leading-snug mt-0.5">${esc(c.title)}</div>
+            <div class="flex flex-wrap items-center justify-between gap-1 mt-1 text-xs text-[var(--muted-foreground)]">
+              <span class="tabular-nums">${c.cr}分${c.wk ? ` · ${c.wk}w` : ""}</span>
+              ${c.has_syl ? `<span style="color:var(--primary)">大纲✓</span>` : ""}
+              ${isMovedManually ? `<span class="font-semibold" style="color:var(--chart-3)">调自S${c.origSem}</span>` : ""}
+            </div>
+          </div>`;
+        }
+        html += `</div>`;
+      }
+      html += `</div>`;
+    }
+    html += `</div>`;
+    gridEl.innerHTML = html;
+
+    // Bind card click & drag-and-drop events
+    gridEl.querySelectorAll("[data-node-id]").forEach(el => {
+      el.onclick = (ev) => {
+        ev.stopPropagation();
+        state.selectedId = el.dataset.nodeId;
+        renderDagGrid();
+        renderInspector();
+        if (window.innerWidth < 768) document.getElementById("inspector-pane").classList.remove("hidden");
+      };
+      if (canDrag) {
+        el.ondragstart = (ev) => {
+          ev.dataTransfer.setData("text/plain", el.dataset.nodeId);
+          el.classList.add("dragging");
+        };
+        el.ondragend = () => el.classList.remove("dragging");
+      }
+    });
+
+    if (canDrag) {
+      gridEl.querySelectorAll("[data-drop-sem]").forEach(cell => {
+        cell.ondragover = (ev) => { ev.preventDefault(); cell.classList.add("drop-active"); };
+        cell.ondragleave = () => cell.classList.remove("drop-active");
+        cell.ondrop = (ev) => {
+          ev.preventDefault();
+          cell.classList.remove("drop-active");
+          const cid = ev.dataTransfer.getData("text/plain");
+          const newSem = parseInt(cell.dataset.dropSem, 10);
+          if (cid && newSem >= 1 && newSem <= 8 && state.simSem[cid] !== undefined) {
+            state.simSem[cid] = newSem;
+            state.selectedId = cid;
+          
+  function syncMetaLabels() {
+    const m = RAW.meta || {};
+    const baseName = m.baseline || "原版";
+    const tgtShort = m.target_short || "新版模拟";
+    document.title = `${m.major || "培养方案"} · ${tgtShort}与多维 DAG 沙盒工作台`;
+    const h1 = document.getElementById("hdr-title");
+    if (h1) h1.textContent = `${m.major || "培养方案"} · ${m.target || tgtShort}重排与 DAG 沙盒`;
+    const hb = document.getElementById("hdr-badge");
+    if (hb && m.badge) hb.textContent = m.badge;
+    const hs = document.getElementById("hdr-sub");
+    if (hs && m.subtitle) hs.textContent = m.subtitle;
+    const back = document.getElementById("portal-back-link");
+    if (back && m.backUrl) {
+      back.href = m.backUrl;
+      if (m.backLabel) back.textContent = m.backLabel;
+      back.classList.remove("hidden");
+    }
+    const vb27 = document.getElementById("ver-btn-target");
+    if (vb27) vb27.textContent = `${tgtShort}（拖拽排课）`;
+    const vb25 = document.getElementById("ver-btn-base");
+    if (vb25) vb25.textContent = `${baseName}对照（看卡点）`;
+    const vbDiff = document.getElementById("ver-btn-diff");
+    if (vbDiff) vbDiff.textContent = `${baseName}→${tgtShort} 变革 Diff`;
+    const olm = document.getElementById("opt-lane-mod");
+    if (olm) olm.textContent = `泳道：按 ${RAW.modules.length} 大能力模块`;
+    const old = document.getElementById("opt-lane-dom");
+    if (old) old.textContent = `泳道：按 ${RAW.domains.length} 个学科内容域`;
+    const tc = document.getElementById("tab-btn-compare");
+    if (tc) tc.textContent = `3. ${baseName} vs ${tgtShort} 对比审计与变革矩阵`;
+    const ts = document.getElementById("tab-btn-syllabi");
+    if (ts) ts.textContent = `4. ${m.tab4_title || `${Object.keys(RAW.syl || {}).length} 门核心重构大纲`}`;
+    const cc = document.getElementById("cmp-cr-title");
+    if (cc) cc.textContent = `S1–S8 学分负荷对比（${baseName} vs ${tgtShort}）`;
+    const cl = document.getElementById("cmp-list-title");
+    if (cl) cl.textContent = `${baseName} → ${tgtShort} 课程演变清单与重排理由`;
+    const pt = document.getElementById("pbl-chain-title");
+    if (pt && m.pbl_title) pt.textContent = m.pbl_title;
+    const st = document.getElementById("syl-list-title");
+    if (st) st.textContent = `${Object.keys(RAW.syl || {}).length} 门核心重构模拟大纲目录`;
+  }
+
+  const savedTheme = localStorage.getItem("twl-dag-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeBtn.textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+  };
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncThemeBtn();
+      window.dispatchEvent(new Event("themechange"));
+    };
+  }
+  syncMetaLabels();
+
+  renderAll();
+          }
+        };
+      });
+    }
+
+    gridEl.querySelectorAll("[data-open-mod]").forEach(btn => {
+      btn.onclick = (ev) => {
+        ev.stopPropagation();
+        state.activeMod = btn.dataset.openMod;
+        state.tab = "modules";
+      
+  function syncMetaLabels() {
+    const m = RAW.meta || {};
+    const baseName = m.baseline || "原版";
+    const tgtShort = m.target_short || "新版模拟";
+    document.title = `${m.major || "培养方案"} · ${tgtShort}与多维 DAG 沙盒工作台`;
+    const h1 = document.getElementById("hdr-title");
+    if (h1) h1.textContent = `${m.major || "培养方案"} · ${m.target || tgtShort}重排与 DAG 沙盒`;
+    const hb = document.getElementById("hdr-badge");
+    if (hb && m.badge) hb.textContent = m.badge;
+    const hs = document.getElementById("hdr-sub");
+    if (hs && m.subtitle) hs.textContent = m.subtitle;
+    const back = document.getElementById("portal-back-link");
+    if (back && m.backUrl) {
+      back.href = m.backUrl;
+      if (m.backLabel) back.textContent = m.backLabel;
+      back.classList.remove("hidden");
+    }
+    const vb27 = document.getElementById("ver-btn-target");
+    if (vb27) vb27.textContent = `${tgtShort}（拖拽排课）`;
+    const vb25 = document.getElementById("ver-btn-base");
+    if (vb25) vb25.textContent = `${baseName}对照（看卡点）`;
+    const vbDiff = document.getElementById("ver-btn-diff");
+    if (vbDiff) vbDiff.textContent = `${baseName}→${tgtShort} 变革 Diff`;
+    const olm = document.getElementById("opt-lane-mod");
+    if (olm) olm.textContent = `泳道：按 ${RAW.modules.length} 大能力模块`;
+    const old = document.getElementById("opt-lane-dom");
+    if (old) old.textContent = `泳道：按 ${RAW.domains.length} 个学科内容域`;
+    const tc = document.getElementById("tab-btn-compare");
+    if (tc) tc.textContent = `3. ${baseName} vs ${tgtShort} 对比审计与变革矩阵`;
+    const ts = document.getElementById("tab-btn-syllabi");
+    if (ts) ts.textContent = `4. ${m.tab4_title || `${Object.keys(RAW.syl || {}).length} 门核心重构大纲`}`;
+    const cc = document.getElementById("cmp-cr-title");
+    if (cc) cc.textContent = `S1–S8 学分负荷对比（${baseName} vs ${tgtShort}）`;
+    const cl = document.getElementById("cmp-list-title");
+    if (cl) cl.textContent = `${baseName} → ${tgtShort} 课程演变清单与重排理由`;
+    const pt = document.getElementById("pbl-chain-title");
+    if (pt && m.pbl_title) pt.textContent = m.pbl_title;
+    const st = document.getElementById("syl-list-title");
+    if (st) st.textContent = `${Object.keys(RAW.syl || {}).length} 门核心重构模拟大纲目录`;
+  }
+
+  const savedTheme = localStorage.getItem("twl-dag-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeBtn.textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+  };
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncThemeBtn();
+      window.dispatchEvent(new Event("themechange"));
+    };
+  }
+  syncMetaLabels();
+
+  renderAll();
+      };
+    });
+
+    requestAnimationFrame(() => drawDagSvgEdges(topo, allRelEdges, focus, up, down));
+  }
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#6366f1";
+  }
+
+  function drawDagSvgEdges(topo, allEdges, focus, up, down) {
+    const svg = document.getElementById("dag-svg");
+    const stage = document.getElementById("dag-stage");
+    if (!svg || !stage || state.tab !== "dag") return;
+    const sRect = stage.getBoundingClientRect();
+    if (sRect.width === 0) return;
+
+    const cPrimary = cssVar("--primary"), cUp = cssVar("--chart-1"), cDown = cssVar("--chart-2"),
+          cErr = cssVar("--error"), cWarn = cssVar("--warning"), cMuted = cssVar("--muted-foreground");
+
+    const drawSet = [];
+    for (const e of allEdges) {
+      const n1 = document.getElementById("dag-node-" + e.s);
+      const n2 = document.getElementById("dag-node-" + e.t);
+      if (!n1 || !n2) continue;
+
+      const sc = topo.cmap[e.s], tc = topo.cmap[e.t];
+      const isErr = (e.r === "backward_prereq" || e.r === "pool_conflict" || (state.ver !== "2025" && sc.sem > tc.sem) || (sc.pool && sc.pool === tc.pool));
+      const isSameSem = (sc.sem === tc.sem && (e.r === "prerequisite_of" || (e.r === "concurrent_support" && state.ver === "2025" && e.m.indexOf("课程大纲") >= 0)));
+      const isCon = (e.r === "concurrent_support" && !isSameSem);
+      const touchesFocus = focus && (e.s === focus || e.t === focus || (up.has(e.s) && (up.has(e.t) || e.t === focus)) || ((e.s === focus || down.has(e.s)) && down.has(e.t)));
+
+      if (state.edgeMode === "cross" && sc.mod === tc.mod && !isErr && !isSameSem) continue;
+      if (state.edgeMode === "smart" && !touchesFocus && !isErr && !isSameSem) {
+        // When no node selected or smart mode, show main professional backbone lightly
+        const isMain27 = (state.ver !== "2025" && e.r === "prerequisite_of" && !sc.pool && !tc.pool && sc.mod !== tc.mod);
+        if (!isMain27 || focus) continue;
+      }
+      drawSet.push({ e, n1, n2, isErr, isSameSem, isCon, touchesFocus });
+    }
+
+    let paths = "";
+    const mkMarker = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${col}"/></marker>`;
+    let defs = `<defs>
+      ${mkMarker("mk-pri", cPrimary)}${mkMarker("mk-up", cUp)}${mkMarker("mk-dn", cDown)}
+      ${mkMarker("mk-err", cErr)}${mkMarker("mk-warn", cWarn)}${mkMarker("mk-mut", cMuted)}
+    </defs>`;
+
+    for (const item of drawSet) {
+      const r1 = item.n1.getBoundingClientRect(), r2 = item.n2.getBoundingClientRect();
+      const x1 = r1.right - sRect.left, y1 = r1.top + r1.height / 2 - sRect.top;
+      const x2 = r2.left - sRect.left, y2 = r2.top + r2.height / 2 - sRect.top;
+      let dStr = "";
+      if (item.e.s && x2 > x1 + 12) {
+        const dx = Math.max(28, (x2 - x1) * 0.45);
+        dStr = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      } else {
+        // Same-semester or backward inversion curve
+        const mx1 = r1.left + r1.width * 0.5 - sRect.left;
+        const mx2 = r2.left + r2.width * 0.5 - sRect.left;
+        const arcY = Math.min(y1, y2) - (item.isErr ? 32 : 22);
+        dStr = `M ${mx1} ${r1.top - sRect.top} Q ${(mx1 + mx2) / 2} ${arcY}, ${mx2} ${r2.top - sRect.top}`;
+      }
+
+      let col = cMuted, mk = "mk-mut", sw = 1.4, dash = "", op = focus ? 0.35 : 0.42;
+      if (item.isErr) { col = cErr; mk = "mk-err"; sw = 2.4; dash = "5,3"; op = 0.96; }
+      else if (item.isSameSem || item.isCon) { col = cWarn; mk = "mk-warn"; sw = 1.8; dash = "4,3"; op = 0.85; }
+      else if (item.touchesFocus) {
+        col = (item.e.t === focus || up.has(item.e.t)) ? cUp : cDown;
+        mk = (item.e.t === focus || up.has(item.e.t)) ? "mk-up" : "mk-dn";
+        sw = 2.2; op = 0.92;
+      }
+      paths += `<path d="${dStr}" fill="none" stroke="${col}" stroke-width="${sw}" ${dash ? `stroke-dasharray="${dash}"` : ""} opacity="${op}" marker-end="url(#${mk})" />`;
+    }
+    svg.setAttribute("viewBox", `0 0 ${sRect.width} ${sRect.height}`);
+    svg.innerHTML = defs + paths;
+  }
+
+  // --- TAB 2: 6 CAPABILITY MODULE SUB-DAGS ---
+  function renderModulesTab() {
+    const pillsEl = document.getElementById("mod-pills");
+    const stageEl = document.getElementById("mod-detail-stage");
+    const courses = C27_BASE.map(c => ({ ...c, sem: state.simSem[c.id] }));
+    const cmap = Object.fromEntries(courses.map(c => [c.id, c]));
+
+    pillsEl.innerHTML = RAW.modules.map(m => {
+      const on = m.id === state.activeMod;
+      const col = modColor(m.o);
+      const cnt = courses.filter(c => c.mod === m.id).length;
+      return `<button data-mod-pick="${esc(m.id)}" class="px-3 py-1.5 rounded border font-medium transition-all" style="${on ? `border-color:${col};background:color-mix(in srgb,${col} 16%,var(--card));color:var(--foreground)` : "border-color:var(--border);color:var(--muted-foreground)"}">${m.o}. ${esc(m.t)} (${cnt}门)</button>`;
+    }).join("");
+
+    pillsEl.querySelectorAll("[data-mod-pick]").forEach(btn => {
+      btn.onclick = () => { state.activeMod = btn.dataset.modPick; renderModulesTab(); };
+    });
+
+    const mod = RAW.modules.find(m => m.id === state.activeMod) || RAW.modules[0];
+    const modColorVar = modColor(mod.o);
+    const mcourses = courses.filter(c => c.mod === mod.id);
+    const mIds = new Set(mcourses.map(c => c.id));
+    const sems = [...new Set(mcourses.map(c => c.sem))].sort((a, b) => a - b);
+
+    // Cross-module inbound & outbound courses
+    const inEdges = E27.filter(e => !mIds.has(e.s) && mIds.has(e.t));
+    const outEdges = E27.filter(e => mIds.has(e.s) && !mIds.has(e.t));
+    const innerEdges = E27.filter(e => mIds.has(e.s) && mIds.has(e.t));
+
+    const uniqIn = []; const seenIn = new Set();
+    inEdges.forEach(e => { if (!seenIn.has(e.s)) { seenIn.add(e.s); uniqIn.push({ c: cmap[e.s], e }); } });
+    const uniqOut = []; const seenOut = new Set();
+    outEdges.forEach(e => { if (!seenOut.has(e.t)) { seenOut.add(e.t); uniqOut.push({ c: cmap[e.t], e }); } });
+
+    let html = `<div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-2.5" style="border-top:4px solid ${modColorVar}">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold">${mod.o}. ${esc(mod.t)} · <span style="color:${modColorVar}">${esc(mod.s)}</span></h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">${esc(mod.g)}</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1 border-t border-[var(--border)]">
+        <div class="rounded bg-[var(--background)] border border-[var(--border)] p-2">
+          <div class="font-semibold text-[var(--muted-foreground)]">DIY 实验与实体教学载体</div>
+          <div class="mt-0.5">${esc(mod.c)}</div>
+        </div>
+        <div class="rounded bg-[var(--background)] border border-[var(--border)] p-2">
+          <div class="font-semibold text-[var(--muted-foreground)]">上下游系统能力接口</div>
+          <div class="mt-0.5">输入：${esc(mod.in.join(" / "))} → 输出：${esc(mod.out[0] || "")}</div>
+        </div>
+      </div>
+    </div>`;
+
+    // Interactive Sub-DAG stage
+    html += `<div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 overflow-x-auto">
+      <div class="text-xs font-bold mb-2">模块专属先修拓扑子 DAG（左：上游跨模块输入 ｜ 中：S${sems[0]||1}–S${sems[sems.length-1]||8} 模块内演化 ｜ 右：下游跨模块输出）</div>
+      <div id="subdag-stage" class="relative min-w-[780px]">
+        <svg id="subdag-svg" class="pointer-events-none absolute inset-0 w-full h-full z-20"></svg>
+        <div class="relative z-10 grid gap-2.5 items-start" style="grid-template-columns: 165px repeat(${Math.max(1, sems.length)}, minmax(128px, 1fr)) 165px;">
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-center py-1 rounded border border-[var(--border)] bg-[var(--background)]">← 上游跨模块输入</div>
+            ${uniqIn.map(x => `<div id="sub-in-${esc(x.c.id)}" data-jump-course="${esc(x.c.id)}" class="rounded border border-[var(--border)] bg-[var(--background)] p-1.5 text-xs cursor-pointer hover:border-[var(--primary)]">
+              <div class="text-[var(--muted-foreground)]">S${x.c.sem} · ${esc(MOD_MAP[x.c.mod].t)}</div>
+              <div class="font-semibold">${esc(x.c.title)}</div>
+            </div>`).join("") || `<div class="text-xs text-[var(--muted-foreground)] p-2">底层起始模块</div>`}
+          </div>`;
+
+    for (const s of sems) {
+      const colCourses = mcourses.filter(c => c.sem === s);
+      html += `<div class="space-y-1.5">
+        <div class="text-xs font-bold text-center py-1 rounded border border-[var(--border)] bg-[var(--background)]">S${s} 学期</div>`;
+      for (const c of colCourses) {
+        const isSel = state.selectedId === c.id;
+        html += `<div id="sub-node-${esc(c.id)}" data-jump-course="${esc(c.id)}" class="rounded border p-2 text-xs cursor-pointer transition-all ${isSel ? "node-focus" : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]"}">
+          <div class="flex items-center justify-between gap-1 text-[var(--muted-foreground)]">
+            <span class="font-mono">${esc(c.id)}</span><span>${c.cr}分</span>
+          </div>
+          <div class="font-bold mt-0.5">${esc(c.title)}</div>
+          ${c.pool ? `<div class="text-xs text-[var(--warning)] mt-0.5">选修(${esc(c.pool)})</div>` : ""}
+          ${c.has_syl ? `<div class="text-xs mt-0.5 font-medium" style="color:var(--primary)">含完整模拟大纲 ✓</div>` : ""}
+        </div>`;
+      }
+      html += `</div>`;
+    }
+
+    html += `<div class="space-y-1.5">
+        <div class="text-xs font-bold text-center py-1 rounded border border-[var(--border)] bg-[var(--background)]">下游跨模块赋能 →</div>
+        ${uniqOut.map(x => `<div id="sub-out-${esc(x.c.id)}" data-jump-course="${esc(x.c.id)}" class="rounded border border-[var(--border)] bg-[var(--background)] p-1.5 text-xs cursor-pointer hover:border-[var(--primary)]">
+          <div class="text-[var(--muted-foreground)]">S${x.c.sem} · ${esc(MOD_MAP[x.c.mod].t)}</div>
+          <div class="font-semibold">${esc(x.c.title)}</div>
+        </div>`).join("") || `<div class="text-xs text-[var(--muted-foreground)] p-2">终端交付层</div>`}
+      </div></div></div></div>`;
+
+    // Module flagship syllabi cards
+    const modSyls = mcourses.filter(c => RAW.syl[c.id]);
+    if (modSyls.length) {
+      html += `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">` + modSyls.map(c => {
+        const syl = RAW.syl[c.id];
+        return `<div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-1.5">
+            <div class="font-bold text-sm">S${c.sem} 《${esc(c.title)}》</div>
+            <span class="px-2 py-0.5 rounded border border-[var(--border)]">${c.cr}学分 / 实践${c.prac_h}h</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">${esc(syl.pos)}</div>
+          <div><strong>载体：</strong>${esc(syl.car)}</div>
+          <div class="space-y-1 pt-1">` + syl.u.map(u =>
+            `<div class="flex items-start justify-between gap-2 rounded bg-[var(--background)] px-2 py-1 border border-[var(--border)]">
+              <span class="font-medium">${esc(u[0])}</span>
+              <span class="shrink-0 font-mono text-[var(--muted-foreground)]">讲${u[1]}+实${u[2]}h</span>
+            </div>`
+          ).join("") + `</div></div>`;
+      }).join("") + `</div>`;
+    }
+
+    stageEl.innerHTML = html;
+    stageEl.querySelectorAll("[data-jump-course]").forEach(el => {
+      el.onclick = () => {
+        const cid = el.dataset.jumpCourse;
+        state.selectedId = cid;
+        const target = cmap[cid];
+        if (target && RAW.modules.some(m => m.id === target.mod)) state.activeMod = target.mod;
+        renderModulesTab();
+        renderInspector();
+      };
+    });
+
+    requestAnimationFrame(() => drawSubDagSvg(inEdges, innerEdges, outEdges));
+  }
+
+  function drawSubDagSvg(inEdges, innerEdges, outEdges) {
+    const svg = document.getElementById("subdag-svg");
+    const stage = document.getElementById("subdag-stage");
+    if (!svg || !stage || state.tab !== "modules") return;
+    const sRect = stage.getBoundingClientRect();
+    if (sRect.width === 0) return;
+
+    const cIn = cssVar("--chart-1"), cInMod = cssVar("--primary"), cOut = cssVar("--chart-2"), cWarn = cssVar("--warning");
+    let paths = `<defs>
+      <marker id="sm-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="${cIn}"/></marker>
+      <marker id="sm-mod" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="${cInMod}"/></marker>
+      <marker id="sm-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="${cOut}"/></marker>
+      <marker id="sm-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="${cWarn}"/></marker>
+    </defs>`;
+
+    const drawPair = (el1, el2, col, mk, dash) => {
+      if (!el1 || !el2) return;
+      const r1 = el1.getBoundingClientRect(), r2 = el2.getBoundingClientRect();
+      const x1 = r1.right - sRect.left, y1 = r1.top + r1.height / 2 - sRect.top;
+      const x2 = r2.left - sRect.left, y2 = r2.top + r2.height / 2 - sRect.top;
+      let dStr = x2 > x1 + 6
+        ? `M ${x1} ${y1} C ${x1 + (x2 - x1) * 0.45} ${y1}, ${x2 - (x2 - x1) * 0.45} ${y2}, ${x2} ${y2}`
+        : `M ${r1.left + r1.width * 0.5 - sRect.left} ${r1.bottom - sRect.top} L ${r2.left + r2.width * 0.5 - sRect.left} ${r2.top - sRect.top}`;
+      paths += `<path d="${dStr}" fill="none" stroke="${col}" stroke-width="1.8" ${dash ? `stroke-dasharray="${dash}"` : ""} opacity="0.82" marker-end="url(#${mk})" />`;
+    };
+
+    inEdges.forEach(e => drawPair(document.getElementById("sub-in-" + e.s), document.getElementById("sub-node-" + e.t), cIn, "sm-in", "4,2"));
+    innerEdges.forEach(e => {
+      const con = e.r === "concurrent_support";
+      drawPair(document.getElementById("sub-node-" + e.s), document.getElementById("sub-node-" + e.t), con ? cWarn : cInMod, con ? "sm-warn" : "sm-mod", con ? "4,3" : "");
+    });
+    outEdges.forEach(e => drawPair(document.getElementById("sub-node-" + e.s), document.getElementById("sub-out-" + e.t), cOut, "sm-out", "4,2"));
+
+    svg.setAttribute("viewBox", `0 0 ${sRect.width} ${sRect.height}`);
+    svg.innerHTML = paths;
+  }
+
+  // --- TAB 3: 2025 vs 2027 COMPARISON AUDIT ---
+  function renderCompareTab() {
+    const p25 = RAW.compare.p2025, p27 = RAW.compare.p2027;
+    const kn = (RAW.meta && RAW.meta.kpi_notes) || {};
+    const kpis = [
+      { t: "课内总学分", v: `${p27.credits}+${p27.second_class}`, d: kn.credits || `对齐原版 ${p25.credits}+${p25.second_class}（总学时 ${p27.tot_h}h）`, c: "var(--primary)" },
+      { t: "实践与实验总学时", v: `${p27.prac_h}h (${p27.prac_pct}%)`, d: kn.prac || `相比原版 (${p25.prac_h}h / ${p25.prac_pct}%) 变化 ${p27.prac_h - p25.prac_h >= 0 ? "+" : ""}${p27.prac_h - p25.prac_h} 学时`, c: "var(--chart-2)" },
+      { t: "跨学期先修倒挂", v: `${p25.backward_prereqs} → ${p27.backward_prereqs}`, d: kn.backward || "消除先修课晚于后续课的逆序拓扑冲突", c: "var(--success)" },
+      { t: "同池与同学期冲突", v: `${p25.pool_conflicts + p25.same_sem_syllabus_prereqs} → ${p27.pool_conflicts + p27.same_sem_syllabus_prereqs}`, d: kn.conflicts || "清理同选修池互斥与大纲同学期挤压", c: "var(--success)" },
+      { t: "S3 集中实践周数", v: `${p25.sem_stats.S3.conc_w}w → ${p27.sem_stats.S3.conc_w}w`, d: kn.s3 || "均衡大二上集中实践排期，填平低谷断档", c: "var(--chart-1)" },
+      { t: "S4 集中实践周数", v: `${p25.sem_stats.S4.conc_w}w → ${p27.sem_stats.S4.conc_w}w`, d: kn.s4 || "削减峰值学期集中实践挤压负荷", c: "var(--chart-3)" }
+    ];
+    document.getElementById("cmp-kpis").innerHTML = kpis.map(k => `
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-lg p-3 space-y-1">
+        <div class="text-xs text-[var(--muted-foreground)]">${esc(k.t)}</div>
+        <div class="text-lg font-bold tabular-nums" style="color:${k.c}">${esc(k.v)}</div>
+        <div class="text-xs text-[var(--muted-foreground)]">${esc(k.d)}</div>
+      </div>`).join("");
+
+    // Render SVG Bar Charts
+    drawBarChart("chart-credits", ["S1","S2","S3","S4","S5","S6","S7","S8"],
+      s => p25.sem_stats[s].credits, s => p27.sem_stats[s].credits, 32, "分");
+    drawBarChart("chart-weeks", ["S1","S2","S3","S4","S5","S6"],
+      s => p25.sem_stats[s].conc_w, s => p27.sem_stats[s].conc_w, 12, "w");
+
+    // Filters & Lineage table
+    const changedCnt = C27_BASE.filter(c => c.ctype !== "kept" || (c.dom !== "DOM-GEN" && c.dom !== "DOM-MATH")).length;
+    const filters = [
+      { id: "changed", t: `全部重构与专业课 (${changedCnt})` },
+      { id: "promoted", t: "升格必修" },
+      { id: "split", t: "电数分设" },
+      { id: "merged", t: "合并聚焦" },
+      { id: "moved", t: "前移调期" },
+      { id: "upgraded", t: "载体升级" },
+      { id: "demoted_elective", t: "降为选修" },
+      { id: "all", t: "含通识数理全量" }
+    ];
+    document.getElementById("cmp-filters").innerHTML = filters.map(f => {
+      const on = state.cmpFilter === f.id;
+      return `<button data-cf="${f.id}" class="px-2 py-1 rounded border ${on ? "border-[var(--primary)] font-semibold" : "border-[var(--border)] text-[var(--muted-foreground)]"}" style="${on ? "background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary)" : ""}">${esc(f.t)}</button>`;
+    }).join("");
+    document.querySelectorAll("[data-cf]").forEach(btn => {
+      btn.onclick = () => { state.cmpFilter = btn.dataset.cf; renderCompareTab(); };
+    });
+
+    const c25Map = Object.fromEntries(C25.map(c => [c.id, c]));
+    let list = C27_BASE.filter(c => {
+      if (state.cmpFilter === "all") return true;
+      if (state.cmpFilter === "changed") return c.ctype !== "kept" || (c.dom !== "DOM-GEN" && c.dom !== "DOM-MATH");
+      return c.ctype === state.cmpFilter;
+    });
+
+    document.getElementById("cmp-tbody").innerHTML = list.map(c => {
+      const cb = ctypeBadge(c.ctype);
+      const olds = c.f25.map(id => {
+        const oc = c25Map[id];
+        return oc ? `S${oc.sem} ${esc(oc.title)} (${oc.cr}分)` : esc(id);
+      }).join("<br/>");
+      return `<tr class="hover:bg-[var(--background)] cursor-pointer" data-cmp-pick="${esc(c.id)}">
+        <td class="py-2 pr-2 font-semibold">${esc(c.title)}<div class="text-xs font-mono text-[var(--muted-foreground)]">${esc(c.id)}</div></td>
+        <td class="py-2 px-2 whitespace-nowrap tabular-nums">S${c.origSem} · ${c.cr}分</td>
+        <td class="py-2 px-2 whitespace-nowrap">${esc(MOD_MAP[c.mod].t)}</td>
+        <td class="py-2 px-2 whitespace-nowrap"><span class="px-1.5 py-0.5 rounded font-medium" style="background:color-mix(in srgb,${cb.col} 16%,transparent);color:${cb.col}">${cb.txt}</span></td>
+        <td class="py-2 px-2 text-[var(--muted-foreground)]">${olds}</td>
+        <td class="py-2 pl-2">${esc(c.note)}</td>
+      </tr>`;
+    }).join("");
+
+    document.querySelectorAll("[data-cmp-pick]").forEach(tr => {
+      tr.onclick = () => { state.selectedId = tr.dataset.cmpPick; renderInspector(); };
+    });
+  }
+
+  function drawBarChart(elId, labels, fn25, fn27, maxV, unit) {
+    const el = document.getElementById(elId);
+    const w = 520, h = 210, padL = 36, padB = 34, padT = 24, padR = 12;
+    const plotW = w - padL - padR, plotH = h - padT - padB;
+    const c25 = cssVar("--muted-foreground"), c27 = cssVar("--primary"), cTxt = cssVar("--foreground"), cGrid = cssVar("--border");
+    const step = plotW / labels.length, bw = Math.min(18, step * 0.28);
+
+    let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[420px] h-auto">`;
+    // Legend
+    svg += `<rect x="${padL}" y="4" width="12" height="12" rx="2" fill="${c25}" opacity="0.55"/><text x="${padL+16}" y="14" font-size="12" fill="${cTxt}">${esc((RAW.meta && RAW.meta.baseline) || "原版")}</text>`;
+    svg += `<rect x="${padL+100}" y="4" width="12" height="12" rx="2" fill="${c27}"/><text x="${padL+116}" y="14" font-size="12" fill="${cTxt}">${esc((RAW.meta && RAW.meta.target_short) || "新版")}</text>`;
+
+    for (let g = 0; g <= 4; g++) {
+      const y = padT + plotH * (1 - g / 4);
+      const val = (maxV * g / 4).toFixed(0);
+      svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${cGrid}" stroke-dasharray="3,3"/>`;
+      svg += `<text x="${padL - 5}" y="${y + 4}" font-size="12" text-anchor="end" fill="${c25}">${val}</text>`;
+    }
+
+    labels.forEach((lb, i) => {
+      const v1 = fn25(lb), v2 = fn27(lb);
+      const cx = padL + step * (i + 0.5);
+      const h1 = (v1 / maxV) * plotH, h2 = (v2 / maxV) * plotH;
+      const y1 = padT + plotH - h1, y2 = padT + plotH - h2;
+      svg += `<rect x="${cx - bw - 2}" y="${y1}" width="${bw}" height="${h1}" rx="3" fill="${c25}" opacity="0.55"/>`;
+      svg += `<text x="${cx - bw/2 - 2}" y="${y1 - 4}" font-size="12" text-anchor="middle" fill="${c25}">${v1}</text>`;
+      svg += `<rect x="${cx + 2}" y="${y2}" width="${bw}" height="${h2}" rx="3" fill="${c27}"/>`;
+      svg += `<text x="${cx + bw/2 + 2}" y="${y2 - 4}" font-size="12" text-anchor="middle" fill="${c27}" font-weight="600">${v2}</text>`;
+      svg += `<text x="${cx}" y="${h - 8}" font-size="12" text-anchor="middle" fill="${cTxt}">${lb}</text>`;
+    });
+    svg += `</svg>`;
+    el.innerHTML = svg;
+  }
+
+  // --- TAB 4: 14 SYLLABI + 3D PRINT LINE PBL ---
+  function renderSyllabiTab() {
+    const cMapAll = Object.fromEntries(C27_BASE.map(c => [c.id, c]));
+    const chain = (RAW.meta && RAW.meta.pbl_chain) ? RAW.meta.pbl_chain : Object.keys(RAW.syl || {}).sort((a, b) => (cMapAll[a]?.origSem || 9) - (cMapAll[b]?.origSem || 9)).slice(0, 6).map((cid, idx) => ({
+      step: `${idx + 1}. ${(cMapAll[cid]?.title || cid).slice(0, 12)}`,
+      cid,
+      sub: `S${cMapAll[cid]?.origSem || "?"} · ${(cMapAll[cid]?.cr || "")}学分`
+    }));
+    document.getElementById("pbl-chain").innerHTML = chain.map(s => {
+      const on = state.activeSyl === s.cid;
+      return `<button data-pick-syl="${s.cid}" class="text-left rounded border p-2 transition-all ${on ? "border-[var(--primary)]" : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]"}" style="${on ? "background:color-mix(in srgb,var(--primary) 15%,var(--card))" : ""}">
+        <div class="font-bold" style="color:${on ? "var(--primary)" : "var(--foreground)"}">${esc(s.step)}</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(s.sub)}</div>
+      </button>`;
+    }).join("");
+
+    const cMap = Object.fromEntries(C27_BASE.map(c => [c.id, c]));
+    const sylIds = Object.keys(RAW.syl);
+    document.getElementById("syl-list").innerHTML = sylIds.map(cid => {
+      const c = cMap[cid];
+      const on = state.activeSyl === cid;
+      return `<button data-pick-syl="${cid}" class="w-full text-left rounded border px-2.5 py-2 transition-all ${on ? "border-[var(--primary)] font-semibold" : "border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]"}" style="${on ? "background:color-mix(in srgb,var(--primary) 15%,var(--card))" : ""}">
+        <div class="flex items-center justify-between text-[var(--muted-foreground)]">
+          <span>S${c.origSem} · ${esc(MOD_MAP[c.mod].t)}</span>
+          <span class="tabular-nums">${c.cr}分/${c.tot_h}h</span>
+        </div>
+        <div class="mt-0.5">${esc(c.title)}</div>
+      </button>`;
+    }).join("");
+
+    document.querySelectorAll("[data-pick-syl]").forEach(btn => {
+      btn.onclick = () => {
+        state.activeSyl = btn.dataset.pickSyl;
+        state.selectedId = state.activeSyl;
+        renderSyllabiTab();
+        renderInspector();
+      };
+    });
+
+    const curId = RAW.syl[state.activeSyl] ? state.activeSyl : sylIds[0];
+    const c = cMap[curId], syl = RAW.syl[curId];
+    const lecH = c.tot_h - c.prac_h;
+    const pracPct = Math.round(c.prac_h / c.tot_h * 100);
+
+    document.getElementById("syl-detail").innerHTML = `
+      <div class="flex flex-wrap items-start justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+        <div>
+          <div class="text-xs text-[var(--muted-foreground)]">S${c.origSem} · ${esc(c.id)} · ${esc(MOD_MAP[c.mod].t)}</div>
+          <h3 class="text-base font-bold mt-0.5">${esc(c.title)}</h3>
+        </div>
+        <div class="text-xs px-2.5 py-1 rounded border border-[var(--primary)] font-semibold" style="background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary)">${c.cr} 学分 · 总 ${c.tot_h}h（实训占比 ${pracPct}%）</div>
+      </div>
+      <div class="space-y-1.5 text-xs">
+        <div class="flex items-center justify-between text-[var(--muted-foreground)]"><span>讲授 ${lecH}h</span><span>实验/实践/上机 ${c.prac_h}h</span></div>
+        <div class="w-full h-2.5 rounded-full overflow-hidden flex border border-[var(--border)]">
+          <div style="width:${100-pracPct}%;background:var(--chart-1)"></div>
+          <div style="width:${pracPct}%;background:var(--chart-2)"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div class="rounded border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1">
+          <div class="font-bold">课程重构定位</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${esc(syl.pos)}</div>
+        </div>
+        <div class="rounded border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1">
+          <div class="font-bold">DIY 软硬件载体 & 交付考核</div>
+          <div><strong>载体：</strong>${esc(syl.car)}</div>
+          <div><strong>考核：</strong>${esc(syl.ass)}</div>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-1.5 pr-2">教学单元 / 阶段</th>
+              <th class="py-1.5 px-2 text-right">讲授</th>
+              <th class="py-1.5 px-2 text-right">实践</th>
+              <th class="py-1.5 px-2 text-right">合计</th>
+              <th class="py-1.5 pl-2">核心内容与动手交付点</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">` +
+            syl.u.map(u => `<tr>
+              <td class="py-2 pr-2 font-semibold whitespace-nowrap">${esc(u[0])}</td>
+              <td class="py-2 px-2 text-right tabular-nums">${u[1]}h</td>
+              <td class="py-2 px-2 text-right tabular-nums font-semibold" style="color:var(--chart-2)">${u[2]}h</td>
+              <td class="py-2 px-2 text-right tabular-nums">${u[1]+u[2]}h</td>
+              <td class="py-2 pl-2 text-[var(--muted-foreground)]">${esc(u[3])}</td>
+            </tr>`).join("") +
+          `</tbody>
+        </table>
+      </div>`;
+  }
+
+  // --- RIGHT INSPECTOR PANEL ---
+  function renderInspector() {
+    const body = document.getElementById("inspector-body");
+    const topo = analyzeTopology();
+    let c = topo.cmap[state.selectedId];
+    if (!c) {
+      c = C27_BASE.find(x => x.id === state.selectedId) || topo.courses[0];
+    }
+    const allEdges = [...topo.cleanEdges, ...topo.backward, ...topo.sameSemPre, ...topo.poolConf];
+    const pres = allEdges.filter(e => e.t === c.id && e.r !== "concurrent_support");
+    const fols = allEdges.filter(e => e.s === c.id && e.r !== "concurrent_support");
+    const cons = allEdges.filter(e => (e.s === c.id || e.t === c.id) && e.r === "concurrent_support");
+
+    const jumpChips = (arr, isPre) => arr.map(e => {
+      const targetId = isPre ? e.s : e.t;
+      const tc = topo.cmap[targetId];
+      if (!tc) return "";
+      const isBad = e.r === "backward_prereq" || e.r === "pool_conflict" || (state.ver !== "2025" && (isPre ? tc.sem > c.sem : c.sem > tc.sem));
+      return `<button data-ins-jump="${esc(targetId)}" class="px-2 py-1 rounded border text-left transition-colors hover:border-[var(--primary)]" style="border-color:${isBad ? "var(--error)" : "var(--border)"};background:var(--background)">
+        <span class="font-semibold">S${tc.sem} ${esc(tc.title)}</span>
+        <span class="block text-[var(--muted-foreground)]">${esc(e.m)}</span>
+      </button>`;
+    }).join("") || `<span class="text-[var(--muted-foreground)]">无</span>`;
+
+    let html = `<div class="space-y-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-1">
+        <span class="font-mono px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">${esc(c.id)}</span>
+        <span class="px-2 py-0.5 rounded border border-[var(--border)]">${esc(MOD_MAP[c.mod].t)}</span>
+      </div>
+      <h3 class="text-base font-bold">${esc(c.title)}</h3>
+      <div class="grid grid-cols-3 gap-1.5 pt-1">
+        <div class="rounded bg-[var(--background)] border border-[var(--border)] p-1.5 text-center">
+          <div class="text-[var(--muted-foreground)]">学期</div>
+          <div class="font-bold">S${c.sem}${c.sb === "cross" ? "(跨)" : ""}</div>
+        </div>
+        <div class="rounded bg-[var(--background)] border border-[var(--border)] p-1.5 text-center">
+          <div class="text-[var(--muted-foreground)]">学分/学时</div>
+          <div class="font-bold tabular-nums">${c.cr} / ${c.tot_h}h</div>
+        </div>
+        <div class="rounded bg-[var(--background)] border border-[var(--border)] p-1.5 text-center">
+          <div class="text-[var(--muted-foreground)]">实践学时</div>
+          <div class="font-bold tabular-nums">${c.prac_h}h${c.wk ? ` (${c.wk}w)` : ""}</div>
+        </div>
+      </div>
+    </div>`;
+
+    // Interactive Semester Mover in 2027 Sandbox mode
+    if (state.ver !== "2025" && c.sb !== "cross" && state.simSem[c.id] !== undefined) {
+      html += `<div class="rounded border border-[var(--primary)] p-2 space-y-1.5" style="background:color-mix(in srgb,var(--primary) 9%,var(--background))">
+        <div class="flex items-center justify-between gap-2">
+          <label class="font-semibold">沙盒调期（S1–S8）：</label>
+          <select id="ins-sem-select" class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-semibold">
+            ${[1,2,3,4,5,6,7,8].map(s => `<option value="${s}" ${c.sem === s ? "selected" : ""}>第 ${s} 学期 (S${s})${s === c.origSem ? " · 建议原位" : ""}</option>`).join("")}
+          </select>
+        </div>
+        ${c.pool ? `<div class="text-[var(--muted-foreground)]">选修池：<strong>${esc(c.pool)}</strong>（${topo.picks.has(c.id) ? "当前已选 ✓" : "当前未选"}）</div>` : ""}
+      </div>`;
+    }
+
+    if (c.note) {
+      const c25Map = Object.fromEntries(C25.map(x => [x.id, x]));
+      const lineage = (c.f25 || []).map(fid => {
+        const oc = c25Map[fid];
+        return oc ? `S${oc.sem} ${oc.title} (${oc.cr}分)` : fid;
+      }).join("；");
+      html += `<div class="rounded border border-[var(--border)] bg-[var(--background)] p-2 space-y-1">
+        <div class="font-semibold">版本重排与演变说明</div>
+        <div>${esc(c.note)}</div>
+        ${lineage ? `<div class="text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">承接自原版：${esc(lineage)}</div>` : ""}
+      </div>`;
+    }
+
+    html += `<div class="space-y-1.5">
+      <div class="font-semibold">前置先修输入 (${pres.length})</div>
+      <div class="flex flex-col gap-1">${jumpChips(pres, true)}</div>
+    </div>
+    <div class="space-y-1.5">
+      <div class="font-semibold">后续赋能出口 (${fols.length})</div>
+      <div class="flex flex-col gap-1">${jumpChips(fols, false)}</div>
+    </div>`;
+
+    if (cons.length) {
+      html += `<div class="space-y-1.5">
+        <div class="font-semibold">同学期实训协同 (${cons.length})</div>
+        <div class="flex flex-col gap-1">${cons.map(e => {
+          const otherId = e.s === c.id ? e.t : e.s;
+          const oc = topo.cmap[otherId];
+          return oc ? `<button data-ins-jump="${esc(otherId)}" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-left">${esc(oc.title)} · ${esc(e.m)}</button>` : "";
+        }).join("")}</div>
+      </div>`;
+    }
+
+    if (RAW.syl[c.id]) {
+      const syl = RAW.syl[c.id];
+      html += `<div class="rounded border border-[var(--border)] bg-[var(--background)] p-2 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="font-bold">模拟大纲（${syl.u.length} 单元）</span>
+          <button id="ins-open-syl" class="underline font-medium" style="color:var(--link)">在大纲库全屏查看 →</button>
+        </div>
+        <div class="text-[var(--muted-foreground)]">${esc(syl.car)}</div>
+        <div class="space-y-1">` + syl.u.map(u =>
+          `<div class="flex justify-between gap-2 border-t border-[var(--border)] pt-1">
+            <span>${esc(u[0])}</span>
+            <span class="shrink-0 font-mono text-[var(--muted-foreground)]">${u[1]+u[2]}h</span>
+          </div>`
+        ).join("") + `</div></div>`;
+    }
+
+    body.innerHTML = html;
+
+    const selEl = document.getElementById("ins-sem-select");
+    if (selEl) {
+      selEl.onchange = () => {
+        state.simSem[c.id] = parseInt(selEl.value, 10);
+      
+  function syncMetaLabels() {
+    const m = RAW.meta || {};
+    const baseName = m.baseline || "原版";
+    const tgtShort = m.target_short || "新版模拟";
+    document.title = `${m.major || "培养方案"} · ${tgtShort}与多维 DAG 沙盒工作台`;
+    const h1 = document.getElementById("hdr-title");
+    if (h1) h1.textContent = `${m.major || "培养方案"} · ${m.target || tgtShort}重排与 DAG 沙盒`;
+    const hb = document.getElementById("hdr-badge");
+    if (hb && m.badge) hb.textContent = m.badge;
+    const hs = document.getElementById("hdr-sub");
+    if (hs && m.subtitle) hs.textContent = m.subtitle;
+    const back = document.getElementById("portal-back-link");
+    if (back && m.backUrl) {
+      back.href = m.backUrl;
+      if (m.backLabel) back.textContent = m.backLabel;
+      back.classList.remove("hidden");
+    }
+    const vb27 = document.getElementById("ver-btn-target");
+    if (vb27) vb27.textContent = `${tgtShort}（拖拽排课）`;
+    const vb25 = document.getElementById("ver-btn-base");
+    if (vb25) vb25.textContent = `${baseName}对照（看卡点）`;
+    const vbDiff = document.getElementById("ver-btn-diff");
+    if (vbDiff) vbDiff.textContent = `${baseName}→${tgtShort} 变革 Diff`;
+    const olm = document.getElementById("opt-lane-mod");
+    if (olm) olm.textContent = `泳道：按 ${RAW.modules.length} 大能力模块`;
+    const old = document.getElementById("opt-lane-dom");
+    if (old) old.textContent = `泳道：按 ${RAW.domains.length} 个学科内容域`;
+    const tc = document.getElementById("tab-btn-compare");
+    if (tc) tc.textContent = `3. ${baseName} vs ${tgtShort} 对比审计与变革矩阵`;
+    const ts = document.getElementById("tab-btn-syllabi");
+    if (ts) ts.textContent = `4. ${m.tab4_title || `${Object.keys(RAW.syl || {}).length} 门核心重构大纲`}`;
+    const cc = document.getElementById("cmp-cr-title");
+    if (cc) cc.textContent = `S1–S8 学分负荷对比（${baseName} vs ${tgtShort}）`;
+    const cl = document.getElementById("cmp-list-title");
+    if (cl) cl.textContent = `${baseName} → ${tgtShort} 课程演变清单与重排理由`;
+    const pt = document.getElementById("pbl-chain-title");
+    if (pt && m.pbl_title) pt.textContent = m.pbl_title;
+    const st = document.getElementById("syl-list-title");
+    if (st) st.textContent = `${Object.keys(RAW.syl || {}).length} 门核心重构模拟大纲目录`;
+  }
+
+  const savedTheme = localStorage.getItem("twl-dag-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeBtn.textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+  };
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncThemeBtn();
+      window.dispatchEvent(new Event("themechange"));
+    };
+  }
+  syncMetaLabels();
+
+  renderAll();
+      };
+    }
+    body.querySelectorAll("[data-ins-jump]").forEach(btn => {
+      btn.onclick = () => {
+        state.selectedId = btn.dataset.insJump;
+      
+  function syncMetaLabels() {
+    const m = RAW.meta || {};
+    const baseName = m.baseline || "原版";
+    const tgtShort = m.target_short || "新版模拟";
+    document.title = `${m.major || "培养方案"} · ${tgtShort}与多维 DAG 沙盒工作台`;
+    const h1 = document.getElementById("hdr-title");
+    if (h1) h1.textContent = `${m.major || "培养方案"} · ${m.target || tgtShort}重排与 DAG 沙盒`;
+    const hb = document.getElementById("hdr-badge");
+    if (hb && m.badge) hb.textContent = m.badge;
+    const hs = document.getElementById("hdr-sub");
+    if (hs && m.subtitle) hs.textContent = m.subtitle;
+    const back = document.getElementById("portal-back-link");
+    if (back && m.backUrl) {
+      back.href = m.backUrl;
+      if (m.backLabel) back.textContent = m.backLabel;
+      back.classList.remove("hidden");
+    }
+    const vb27 = document.getElementById("ver-btn-target");
+    if (vb27) vb27.textContent = `${tgtShort}（拖拽排课）`;
+    const vb25 = document.getElementById("ver-btn-base");
+    if (vb25) vb25.textContent = `${baseName}对照（看卡点）`;
+    const vbDiff = document.getElementById("ver-btn-diff");
+    if (vbDiff) vbDiff.textContent = `${baseName}→${tgtShort} 变革 Diff`;
+    const olm = document.getElementById("opt-lane-mod");
+    if (olm) olm.textContent = `泳道：按 ${RAW.modules.length} 大能力模块`;
+    const old = document.getElementById("opt-lane-dom");
+    if (old) old.textContent = `泳道：按 ${RAW.domains.length} 个学科内容域`;
+    const tc = document.getElementById("tab-btn-compare");
+    if (tc) tc.textContent = `3. ${baseName} vs ${tgtShort} 对比审计与变革矩阵`;
+    const ts = document.getElementById("tab-btn-syllabi");
+    if (ts) ts.textContent = `4. ${m.tab4_title || `${Object.keys(RAW.syl || {}).length} 门核心重构大纲`}`;
+    const cc = document.getElementById("cmp-cr-title");
+    if (cc) cc.textContent = `S1–S8 学分负荷对比（${baseName} vs ${tgtShort}）`;
+    const cl = document.getElementById("cmp-list-title");
+    if (cl) cl.textContent = `${baseName} → ${tgtShort} 课程演变清单与重排理由`;
+    const pt = document.getElementById("pbl-chain-title");
+    if (pt && m.pbl_title) pt.textContent = m.pbl_title;
+    const st = document.getElementById("syl-list-title");
+    if (st) st.textContent = `${Object.keys(RAW.syl || {}).length} 门核心重构模拟大纲目录`;
+  }
+
+  const savedTheme = localStorage.getItem("twl-dag-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeBtn.textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+  };
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncThemeBtn();
+      window.dispatchEvent(new Event("themechange"));
+    };
+  }
+  syncMetaLabels();
+
+  renderAll();
+      };
+    });
+    const openSyl = document.getElementById("ins-open-syl");
+    if (openSyl) {
+      openSyl.onclick = () => {
+        state.activeSyl = c.id;
+        state.tab = "syllabi";
+      
+  function syncMetaLabels() {
+    const m = RAW.meta || {};
+    const baseName = m.baseline || "原版";
+    const tgtShort = m.target_short || "新版模拟";
+    document.title = `${m.major || "培养方案"} · ${tgtShort}与多维 DAG 沙盒工作台`;
+    const h1 = document.getElementById("hdr-title");
+    if (h1) h1.textContent = `${m.major || "培养方案"} · ${m.target || tgtShort}重排与 DAG 沙盒`;
+    const hb = document.getElementById("hdr-badge");
+    if (hb && m.badge) hb.textContent = m.badge;
+    const hs = document.getElementById("hdr-sub");
+    if (hs && m.subtitle) hs.textContent = m.subtitle;
+    const back = document.getElementById("portal-back-link");
+    if (back && m.backUrl) {
+      back.href = m.backUrl;
+      if (m.backLabel) back.textContent = m.backLabel;
+      back.classList.remove("hidden");
+    }
+    const vb27 = document.getElementById("ver-btn-target");
+    if (vb27) vb27.textContent = `${tgtShort}（拖拽排课）`;
+    const vb25 = document.getElementById("ver-btn-base");
+    if (vb25) vb25.textContent = `${baseName}对照（看卡点）`;
+    const vbDiff = document.getElementById("ver-btn-diff");
+    if (vbDiff) vbDiff.textContent = `${baseName}→${tgtShort} 变革 Diff`;
+    const olm = document.getElementById("opt-lane-mod");
+    if (olm) olm.textContent = `泳道：按 ${RAW.modules.length} 大能力模块`;
+    const old = document.getElementById("opt-lane-dom");
+    if (old) old.textContent = `泳道：按 ${RAW.domains.length} 个学科内容域`;
+    const tc = document.getElementById("tab-btn-compare");
+    if (tc) tc.textContent = `3. ${baseName} vs ${tgtShort} 对比审计与变革矩阵`;
+    const ts = document.getElementById("tab-btn-syllabi");
+    if (ts) ts.textContent = `4. ${m.tab4_title || `${Object.keys(RAW.syl || {}).length} 门核心重构大纲`}`;
+    const cc = document.getElementById("cmp-cr-title");
+    if (cc) cc.textContent = `S1–S8 学分负荷对比（${baseName} vs ${tgtShort}）`;
+    const cl = document.getElementById("cmp-list-title");
+    if (cl) cl.textContent = `${baseName} → ${tgtShort} 课程演变清单与重排理由`;
+    const pt = document.getElementById("pbl-chain-title");
+    if (pt && m.pbl_title) pt.textContent = m.pbl_title;
+    const st = document.getElementById("syl-list-title");
+    if (st) st.textContent = `${Object.keys(RAW.syl || {}).length} 门核心重构模拟大纲目录`;
+  }
+
+  const savedTheme = localStorage.getItem("twl-dag-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeBtn.textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+  };
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncThemeBtn();
+      window.dispatchEvent(new Event("themechange"));
+    };
+  }
+  syncMetaLabels();
+
+  renderAll();
+      };
+    }
+  }
+
+  function renderAll() {
+    syncNavChrome();
+    renderHealth();
+    if (state.tab === "dag") renderDagGrid();
+    else if (state.tab === "modules") renderModulesTab();
+    else if (state.tab === "compare") renderCompareTab();
+    else if (state.tab === "syllabi") renderSyllabiTab();
+    renderInspector();
+  }
+
+  // --- Wire Global Controls ---
+  document.querySelectorAll(".nav-tab").forEach(btn => {
+    btn.onclick = () => { state.tab = btn.dataset.tab; renderAll(); };
+  });
+  document.querySelectorAll(".ver-btn").forEach(btn => {
+    btn.onclick = () => {
+      state.ver = btn.dataset.ver;
+      const def25 = (RAW.meta && RAW.meta.default_selected_baseline) || (C25.find(c => c.dom !== "DOM-GEN" && c.dom !== "DOM-MATH") || C25[0] || {}).id;
+      const def27 = (RAW.meta && RAW.meta.default_selected_target) || (C27_BASE.find(c => c.dom !== "DOM-GEN" && c.dom !== "DOM-MATH") || C27_BASE[0] || {}).id;
+      if (state.ver === "2025" && !C25.some(c => c.id === state.selectedId)) state.selectedId = def25;
+      else if (state.ver !== "2025" && !C27_BASE.some(c => c.id === state.selectedId)) state.selectedId = def27;
+    
+  function syncMetaLabels() {
+    const m = RAW.meta || {};
+    const baseName = m.baseline || "原版";
+    const tgtShort = m.target_short || "新版模拟";
+    document.title = `${m.major || "培养方案"} · ${tgtShort}与多维 DAG 沙盒工作台`;
+    const h1 = document.getElementById("hdr-title");
+    if (h1) h1.textContent = `${m.major || "培养方案"} · ${m.target || tgtShort}重排与 DAG 沙盒`;
+    const hb = document.getElementById("hdr-badge");
+    if (hb && m.badge) hb.textContent = m.badge;
+    const hs = document.getElementById("hdr-sub");
+    if (hs && m.subtitle) hs.textContent = m.subtitle;
+    const back = document.getElementById("portal-back-link");
+    if (back && m.backUrl) {
+      back.href = m.backUrl;
+      if (m.backLabel) back.textContent = m.backLabel;
+      back.classList.remove("hidden");
+    }
+    const vb27 = document.getElementById("ver-btn-target");
+    if (vb27) vb27.textContent = `${tgtShort}（拖拽排课）`;
+    const vb25 = document.getElementById("ver-btn-base");
+    if (vb25) vb25.textContent = `${baseName}对照（看卡点）`;
+    const vbDiff = document.getElementById("ver-btn-diff");
+    if (vbDiff) vbDiff.textContent = `${baseName}→${tgtShort} 变革 Diff`;
+    const olm = document.getElementById("opt-lane-mod");
+    if (olm) olm.textContent = `泳道：按 ${RAW.modules.length} 大能力模块`;
+    const old = document.getElementById("opt-lane-dom");
+    if (old) old.textContent = `泳道：按 ${RAW.domains.length} 个学科内容域`;
+    const tc = document.getElementById("tab-btn-compare");
+    if (tc) tc.textContent = `3. ${baseName} vs ${tgtShort} 对比审计与变革矩阵`;
+    const ts = document.getElementById("tab-btn-syllabi");
+    if (ts) ts.textContent = `4. ${m.tab4_title || `${Object.keys(RAW.syl || {}).length} 门核心重构大纲`}`;
+    const cc = document.getElementById("cmp-cr-title");
+    if (cc) cc.textContent = `S1–S8 学分负荷对比（${baseName} vs ${tgtShort}）`;
+    const cl = document.getElementById("cmp-list-title");
+    if (cl) cl.textContent = `${baseName} → ${tgtShort} 课程演变清单与重排理由`;
+    const pt = document.getElementById("pbl-chain-title");
+    if (pt && m.pbl_title) pt.textContent = m.pbl_title;
+    const st = document.getElementById("syl-list-title");
+    if (st) st.textContent = `${Object.keys(RAW.syl || {}).length} 门核心重构模拟大纲目录`;
+  }
+
+  const savedTheme = localStorage.getItem("twl-dag-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeBtn.textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+  };
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncThemeBtn();
+      window.dispatchEvent(new Event("themechange"));
+    };
+  }
+  syncMetaLabels();
+
+  renderAll();
+    };
+  });
+  document.getElementById("dag-lane-mode").onchange = (e) => { state.laneMode = e.target.value; renderDagGrid(); };
+  document.getElementById("dag-edge-mode").onchange = (e) => { state.edgeMode = e.target.value; renderDagGrid(); };
+  document.getElementById("dag-show-gen").onchange = (e) => { state.showGen = e.target.checked; renderDagGrid(); };
+
+  document.getElementById("btn-reset-sim").onclick = () => {
+    C27_BASE.forEach(c => { state.simSem[c.id] = c.origSem; });
+    RAW.pools_2027.forEach(p => { state.picks27[p.id] = p.default_pick; });
+    state.ver = "2027";
+  
+  function syncMetaLabels() {
+    const m = RAW.meta || {};
+    const baseName = m.baseline || "原版";
+    const tgtShort = m.target_short || "新版模拟";
+    document.title = `${m.major || "培养方案"} · ${tgtShort}与多维 DAG 沙盒工作台`;
+    const h1 = document.getElementById("hdr-title");
+    if (h1) h1.textContent = `${m.major || "培养方案"} · ${m.target || tgtShort}重排与 DAG 沙盒`;
+    const hb = document.getElementById("hdr-badge");
+    if (hb && m.badge) hb.textContent = m.badge;
+    const hs = document.getElementById("hdr-sub");
+    if (hs && m.subtitle) hs.textContent = m.subtitle;
+    const back = document.getElementById("portal-back-link");
+    if (back && m.backUrl) {
+      back.href = m.backUrl;
+      if (m.backLabel) back.textContent = m.backLabel;
+      back.classList.remove("hidden");
+    }
+    const vb27 = document.getElementById("ver-btn-target");
+    if (vb27) vb27.textContent = `${tgtShort}（拖拽排课）`;
+    const vb25 = document.getElementById("ver-btn-base");
+    if (vb25) vb25.textContent = `${baseName}对照（看卡点）`;
+    const vbDiff = document.getElementById("ver-btn-diff");
+    if (vbDiff) vbDiff.textContent = `${baseName}→${tgtShort} 变革 Diff`;
+    const olm = document.getElementById("opt-lane-mod");
+    if (olm) olm.textContent = `泳道：按 ${RAW.modules.length} 大能力模块`;
+    const old = document.getElementById("opt-lane-dom");
+    if (old) old.textContent = `泳道：按 ${RAW.domains.length} 个学科内容域`;
+    const tc = document.getElementById("tab-btn-compare");
+    if (tc) tc.textContent = `3. ${baseName} vs ${tgtShort} 对比审计与变革矩阵`;
+    const ts = document.getElementById("tab-btn-syllabi");
+    if (ts) ts.textContent = `4. ${m.tab4_title || `${Object.keys(RAW.syl || {}).length} 门核心重构大纲`}`;
+    const cc = document.getElementById("cmp-cr-title");
+    if (cc) cc.textContent = `S1–S8 学分负荷对比（${baseName} vs ${tgtShort}）`;
+    const cl = document.getElementById("cmp-list-title");
+    if (cl) cl.textContent = `${baseName} → ${tgtShort} 课程演变清单与重排理由`;
+    const pt = document.getElementById("pbl-chain-title");
+    if (pt && m.pbl_title) pt.textContent = m.pbl_title;
+    const st = document.getElementById("syl-list-title");
+    if (st) st.textContent = `${Object.keys(RAW.syl || {}).length} 门核心重构模拟大纲目录`;
+  }
+
+  const savedTheme = localStorage.getItem("twl-dag-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeBtn.textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+  };
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncThemeBtn();
+      window.dispatchEvent(new Event("themechange"));
+    };
+  }
+  syncMetaLabels();
+
+  renderAll();
+  };
+
+  document.getElementById("btn-export-json").onclick = () => {
+    const topo = analyzeTopology();
+    const out = {
+      version: state.ver,
+      selected_credits: topo.totCr,
+      practical_hours: topo.totPr,
+      backward_prereqs: topo.backward.map(x => `${x.s}->${x.t}`),
+      same_sem_conflicts: topo.sameSemPre.map(x => `${x.s}->${x.t}`),
+      elective_picks: state.ver === "2025" ? state.picks25 : state.picks27,
+      moved_courses: C27_BASE.filter(c => state.simSem[c.id] !== c.origSem).map(c => ({ id: c.id, title: c.title, from: c.origSem, to: state.simSem[c.id] }))
+    };
+    document.getElementById("export-text").value = JSON.stringify(out, null, 2);
+    document.getElementById("export-modal").classList.remove("hidden");
+  };
+  document.getElementById("close-export").onclick = () => document.getElementById("export-modal").classList.add("hidden");
+  document.getElementById("copy-export").onclick = () => {
+    navigator.clipboard && navigator.clipboard.writeText(document.getElementById("export-text").value);
+    document.getElementById("copy-export").textContent = "已复制 ✓";
+    setTimeout(() => { document.getElementById("copy-export").textContent = "复制到剪贴板"; }, 1200);
+  };
+
+  // Search box
+  const searchIn = document.getElementById("global-search"), drop = document.getElementById("search-dropdown");
+  searchIn.oninput = () => {
+    const q = searchIn.value.trim().toLowerCase();
+    if (!q) { drop.classList.add("hidden"); return; }
+    const pool = (state.ver === "2025" ? C25 : C27_BASE).filter(c =>
+      c.title.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || (c.note || "").toLowerCase().includes(q)
+    ).slice(0, 12);
+    if (!pool.length) {
+      drop.innerHTML = `<div class="p-2.5 text-xs text-[var(--muted-foreground)]">未匹配到课程</div>`;
+    } else {
+      drop.innerHTML = pool.map(c => `<button data-s-id="${esc(c.id)}" class="w-full text-left px-3 py-2 hover:bg-[var(--background)] text-xs flex justify-between gap-2">
+        <span class="font-medium">${esc(c.title)}</span>
+        <span class="font-mono text-[var(--muted-foreground)]">S${c.origSem || c.sem} · ${esc(c.id)}</span>
+      </button>`).join("");
+      drop.querySelectorAll("[data-s-id]").forEach(b => {
+        b.onclick = () => {
+          state.selectedId = b.dataset.sId;
+          const found = C27_BASE.find(x => x.id === state.selectedId);
+          if (found && (found.dom === "DOM-GEN" || found.dom === "DOM-MATH")) state.showGen = true;
+          document.getElementById("dag-show-gen").checked = state.showGen;
+          drop.classList.add("hidden");
+        
+  function syncMetaLabels() {
+    const m = RAW.meta || {};
+    const baseName = m.baseline || "原版";
+    const tgtShort = m.target_short || "新版模拟";
+    document.title = `${m.major || "培养方案"} · ${tgtShort}与多维 DAG 沙盒工作台`;
+    const h1 = document.getElementById("hdr-title");
+    if (h1) h1.textContent = `${m.major || "培养方案"} · ${m.target || tgtShort}重排与 DAG 沙盒`;
+    const hb = document.getElementById("hdr-badge");
+    if (hb && m.badge) hb.textContent = m.badge;
+    const hs = document.getElementById("hdr-sub");
+    if (hs && m.subtitle) hs.textContent = m.subtitle;
+    const back = document.getElementById("portal-back-link");
+    if (back && m.backUrl) {
+      back.href = m.backUrl;
+      if (m.backLabel) back.textContent = m.backLabel;
+      back.classList.remove("hidden");
+    }
+    const vb27 = document.getElementById("ver-btn-target");
+    if (vb27) vb27.textContent = `${tgtShort}（拖拽排课）`;
+    const vb25 = document.getElementById("ver-btn-base");
+    if (vb25) vb25.textContent = `${baseName}对照（看卡点）`;
+    const vbDiff = document.getElementById("ver-btn-diff");
+    if (vbDiff) vbDiff.textContent = `${baseName}→${tgtShort} 变革 Diff`;
+    const olm = document.getElementById("opt-lane-mod");
+    if (olm) olm.textContent = `泳道：按 ${RAW.modules.length} 大能力模块`;
+    const old = document.getElementById("opt-lane-dom");
+    if (old) old.textContent = `泳道：按 ${RAW.domains.length} 个学科内容域`;
+    const tc = document.getElementById("tab-btn-compare");
+    if (tc) tc.textContent = `3. ${baseName} vs ${tgtShort} 对比审计与变革矩阵`;
+    const ts = document.getElementById("tab-btn-syllabi");
+    if (ts) ts.textContent = `4. ${m.tab4_title || `${Object.keys(RAW.syl || {}).length} 门核心重构大纲`}`;
+    const cc = document.getElementById("cmp-cr-title");
+    if (cc) cc.textContent = `S1–S8 学分负荷对比（${baseName} vs ${tgtShort}）`;
+    const cl = document.getElementById("cmp-list-title");
+    if (cl) cl.textContent = `${baseName} → ${tgtShort} 课程演变清单与重排理由`;
+    const pt = document.getElementById("pbl-chain-title");
+    if (pt && m.pbl_title) pt.textContent = m.pbl_title;
+    const st = document.getElementById("syl-list-title");
+    if (st) st.textContent = `${Object.keys(RAW.syl || {}).length} 门核心重构模拟大纲目录`;
+  }
+
+  const savedTheme = localStorage.getItem("twl-dag-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeBtn.textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+  };
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncThemeBtn();
+      window.dispatchEvent(new Event("themechange"));
+    };
+  }
+  syncMetaLabels();
+
+  renderAll();
+        };
+      });
+    }
+    drop.classList.remove("hidden");
+  };
+  document.addEventListener("click", (ev) => {
+    if (!searchIn.contains(ev.target) && !drop.contains(ev.target)) drop.classList.add("hidden");
+  });
+
+  // Mobile inspector drawer
+  document.getElementById("mobile-inspector-btn").onclick = () => document.getElementById("inspector-pane").classList.remove("hidden");
+  document.getElementById("close-inspector-btn").onclick = () => document.getElementById("inspector-pane").classList.add("hidden");
+
+  // Theme change & resize listeners
+  window.addEventListener("themechange", () => renderAll());
+  window.addEventListener("resize", () => {
+    if (state.tab === "dag") {
+      const t = analyzeTopology();
+      const allE = [...t.cleanEdges, ...t.backward, ...t.sameSemPre, ...t.poolConf];
+      const { up, down } = getBFS(state.selectedId, allE);
+      drawDagSvgEdges(t, allE, state.selectedId, up, down);
+    } else if (state.tab === "modules") {
+      renderModulesTab();
+    }
+  });
+
+
+  function syncMetaLabels() {
+    const m = RAW.meta || {};
+    const baseName = m.baseline || "原版";
+    const tgtShort = m.target_short || "新版模拟";
+    document.title = `${m.major || "培养方案"} · ${tgtShort}与多维 DAG 沙盒工作台`;
+    const h1 = document.getElementById("hdr-title");
+    if (h1) h1.textContent = `${m.major || "培养方案"} · ${m.target || tgtShort}重排与 DAG 沙盒`;
+    const hb = document.getElementById("hdr-badge");
+    if (hb && m.badge) hb.textContent = m.badge;
+    const hs = document.getElementById("hdr-sub");
+    if (hs && m.subtitle) hs.textContent = m.subtitle;
+    const back = document.getElementById("portal-back-link");
+    if (back && m.backUrl) {
+      back.href = m.backUrl;
+      if (m.backLabel) back.textContent = m.backLabel;
+      back.classList.remove("hidden");
+    }
+    const vb27 = document.getElementById("ver-btn-target");
+    if (vb27) vb27.textContent = `${tgtShort}（拖拽排课）`;
+    const vb25 = document.getElementById("ver-btn-base");
+    if (vb25) vb25.textContent = `${baseName}对照（看卡点）`;
+    const vbDiff = document.getElementById("ver-btn-diff");
+    if (vbDiff) vbDiff.textContent = `${baseName}→${tgtShort} 变革 Diff`;
+    const olm = document.getElementById("opt-lane-mod");
+    if (olm) olm.textContent = `泳道：按 ${RAW.modules.length} 大能力模块`;
+    const old = document.getElementById("opt-lane-dom");
+    if (old) old.textContent = `泳道：按 ${RAW.domains.length} 个学科内容域`;
+    const tc = document.getElementById("tab-btn-compare");
+    if (tc) tc.textContent = `3. ${baseName} vs ${tgtShort} 对比审计与变革矩阵`;
+    const ts = document.getElementById("tab-btn-syllabi");
+    if (ts) ts.textContent = `4. ${m.tab4_title || `${Object.keys(RAW.syl || {}).length} 门核心重构大纲`}`;
+    const cc = document.getElementById("cmp-cr-title");
+    if (cc) cc.textContent = `S1–S8 学分负荷对比（${baseName} vs ${tgtShort}）`;
+    const cl = document.getElementById("cmp-list-title");
+    if (cl) cl.textContent = `${baseName} → ${tgtShort} 课程演变清单与重排理由`;
+    const pt = document.getElementById("pbl-chain-title");
+    if (pt && m.pbl_title) pt.textContent = m.pbl_title;
+    const st = document.getElementById("syl-list-title");
+    if (st) st.textContent = `${Object.keys(RAW.syl || {}).length} 门核心重构模拟大纲目录`;
+  }
+
+  const savedTheme = localStorage.getItem("twl-dag-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+  const themeBtn = document.getElementById("theme-toggle");
+  const syncThemeBtn = () => {
+    if (!themeBtn) return;
+    const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    themeBtn.textContent = cur === "dark" ? "☀️ 浅色" : "🌙 深色";
+  };
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.onclick = () => {
+      const cur = document.documentElement.dataset.theme || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncThemeBtn();
+      window.dispatchEvent(new Event("themechange"));
+    };
+  }
+  syncMetaLabels();
+
+  renderAll();
+  </script>
+</body>
+</html>

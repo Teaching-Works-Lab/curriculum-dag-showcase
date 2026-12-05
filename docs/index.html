@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teaching Works Lab · 高校专业培养方案多维透视与重构 DAG 展示门户</title>
+  <link rel="stylesheet" href="./assets/theme-tokens.css" />
+  <link rel="stylesheet" href="./assets/workbench.css" />
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1.5 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs px-2 py-0.5 rounded border border-[var(--primary)] font-semibold" style="background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--primary)">Teaching Works Lab</span>
+          <span class="text-xs px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--accent)] text-[var(--muted-foreground)]">标准模板引擎驱动</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">高校专业培养方案多维透视与重构 DAG 展示门户</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          基于 <a href="https://github.com/Teaching-Works-Lab/curriculum-dag-kit" target="_blank" rel="noopener" class="underline font-medium" style="color:var(--link)">curriculum-dag-kit</a> 构建，统一沉淀「现状多维透视图」与「版本重构沙盒工作台」两套可校验、可拖拽、离线自包含的标准交互页面。
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="theme-toggle" type="button" class="text-xs px-3 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] font-medium">浅色/深色</button>
+        <a href="https://github.com/Teaching-Works-Lab/curriculum-dag-kit" target="_blank" rel="noopener" class="text-xs px-3 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">模板引擎源码 →</a>
+      </div>
+    </header>
+
+    <!-- Featured Major: Intelligent Manufacturing -->
+    <section class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-lg sm:text-xl font-bold">智能制造工程（080213T）</h2>
+            <span class="text-xs px-2 py-0.5 rounded font-semibold" style="background:color-mix(in srgb,var(--success) 14%,transparent);color:var(--success)">已完备上线 · v2 重构版</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            按实际授课内容重构 11 大内容域与 6 大能力模块闭环：删冗余通识 IT 课反哺硬件实操、先面向过程后面向对象（Py/C → Py高阶/C++）、先 Linux/数据库后上位机、电数分设 + 控制前移、ESP32 全栈、先单机装备后产线集成（3D 打印产线 PBL）。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="./majors/intelligent-manufacturing/2025-perspective.html" class="px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-xs sm:text-sm font-semibold transition-colors">
+            打开 2025 现状多维透视图 →
+          </a>
+          <a href="./majors/intelligent-manufacturing/2027-workbench.html" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-95 transition-opacity">
+            打开 2027 重构与 DAG 沙盒 (v2) →
+          </a>
+        </div>
+      </div>
+
+      <!-- Verified KPI Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+          <div class="text-[var(--muted-foreground)]">课内总学分</div>
+          <div class="text-base font-bold tabular-nums" style="color:var(--primary)">185.0 + 5</div>
+          <div class="text-[var(--muted-foreground)]">严守 2960 总学时</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+          <div class="text-[var(--muted-foreground)]">实践学时占比</div>
+          <div class="text-base font-bold tabular-nums" style="color:var(--chart-2)">41.6% → 46.8%</div>
+          <div class="text-[var(--muted-foreground)]">1384h（净增 +154h）</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+          <div class="text-[var(--muted-foreground)]">跨学期先修倒挂</div>
+          <div class="text-base font-bold tabular-nums" style="color:var(--success)">1 → 0 处</div>
+          <div class="text-[var(--muted-foreground)]">控制工程前移 S5</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+          <div class="text-[var(--muted-foreground)]">同池与挤压冲突</div>
+          <div class="text-base font-bold tabular-nums" style="color:var(--success)">17 → 0 处</div>
+          <div class="text-[var(--muted-foreground)]">4 洁净选修池不互锁</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+          <div class="text-[var(--muted-foreground)]">S1–S6 集中实践</div>
+          <div class="text-base font-bold tabular-nums" style="color:var(--chart-1)">2/4/6/6/2/2 w</div>
+          <div class="text-[var(--muted-foreground)]">S3 填谷 · S4 消峰</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+          <div class="text-[var(--muted-foreground)]">核心重构模拟大纲</div>
+          <div class="text-base font-bold tabular-nums" style="color:var(--chart-3)">14 门</div>
+          <div class="text-[var(--muted-foreground)]">含 3 周 3D 打印 PBL</div>
+        </div>
+      </div>
+
+      <!-- Two Workbench Preview Details + Repo Links -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm">2025 现状多维透视（Baseline Perspective）</span>
+            <a href="./majors/intelligent-manufacturing/2025-perspective.html" class="underline font-medium" style="color:var(--link)">打开视图 →</a>
+          </div>
+          <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+            <li>按实际授课内容划分 11 个内容域（而非仅看课名关键词），覆盖 484 个原子节点与 2293 条双链。</li>
+            <li>支持「多选一」选修池互斥实时单选推演，高亮已选与未选并精确按 86 门实修口径核算学分。</li>
+            <li>自动标出 1 处跨学期先修倒挂（机械控制 → 机器人）、3 处同池冲突与 14 处同学期挤压。</li>
+          </ul>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm">2027 版本重构与沙盒（Revision Workbench）</span>
+            <a href="./majors/intelligent-manufacturing/2027-workbench.html" class="underline font-medium" style="color:var(--link)">打开视图 →</a>
+          </div>
+          <ul class="space-y-1 text-[var(--muted-foreground)] list-disc pl-4">
+            <li>支持「6 大能力模块」与「11 大内容域」双泳道切换，任意课程卡片可跨 S1–S8 拖拽实时检冲突。</li>
+            <li>内置 2025 vs 2027 负荷对比柱状图、92 门目录/86 门实修血缘追溯矩阵，及可导出的排课 JSON。</li>
+            <li>配套 <a href="https://github.com/Teaching-Works-Lab/curriculum-dag-showcase/tree/main/majors/intelligent-manufacturing/docs-2027" target="_blank" rel="noopener" class="underline" style="color:var(--link)">16 份 2027 v2 Obsidian 双链 Markdown</a> 与 <a href="https://github.com/Teaching-Works-Lab/curriculum-dag-showcase/tree/main/majors/intelligent-manufacturing/data" target="_blank" rel="noopener" class="underline" style="color:var(--link)">标准 JSON 数据集</a>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Major Rollout Roadmap -->
+    <section class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">跨专业模板复用与接入队列</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            现有同构 <code class="px-1 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">program.json</code> 专业仓库均可直接通过 <code class="px-1 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">curriculum-dag-kit</code> 生成同款两套稳定 HTML 透视图。
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">机械设计制造及其自动化</span>
+            <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">待接入</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">依据库：<a href="https://github.com/Teaching-Works-Lab/mechanical-engineering-syllabus" target="_blank" rel="noopener" class="underline" style="color:var(--link)">mechanical-engineering-syllabus</a> / upgrade</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">车辆工程</span>
+            <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">待接入</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">依据库：<a href="https://github.com/Teaching-Works-Lab/vehicle-engineering-syllabus" target="_blank" rel="noopener" class="underline" style="color:var(--link)">vehicle-engineering-syllabus</a> / upgrade</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">能源与动力工程</span>
+            <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">待接入</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">依据库：<a href="https://github.com/Teaching-Works-Lab/energy-and-power-engineering-syllabus" target="_blank" rel="noopener" class="underline" style="color:var(--link)">energy-and-power-engineering-syllabus</a></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] py-2">
+      <a href="https://github.com/Teaching-Works-Lab" target="_blank" rel="noopener" class="underline" style="color:var(--link)">Teaching Works Lab</a> · 数据脱敏边界遵循各专业官方依据库规范 · 支持亮/暗主题与纯离线浏览
+    </footer>
+  </div>
+
+  <script>
+    const savedTheme = localStorage.getItem("twl-dag-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+    const themeBtn = document.getElementById("theme-toggle");
+    function syncBtn() {
+      const cur = document.documentElement.dataset.theme ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      themeBtn.textContent = cur === "dark" ? "☀️ 切换浅色" : "🌙 切换深色";
+    }
+    syncBtn();
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.dataset.theme ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("twl-dag-theme", next);
+      syncBtn();
+    });
+  </script>
+</body>
+</html>
